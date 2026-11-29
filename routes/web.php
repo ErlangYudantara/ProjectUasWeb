@@ -70,6 +70,28 @@ Route::middleware('auth')->group(function () {
         // {orderTenant} = id baris order_tenants (status per stan)
         Route::patch('/penjual/pesanan/{orderTenant}/status', [PenjualOrderController::class, 'updateStatus'])
             ->name('penjual.pesanan.status');
+        
+                // Penjual: Kelola Menu
+        Route::get('/penjual/menu', [\App\Http\Controllers\Penjual\MenuController::class, 'index'])
+            ->name('penjual.menu.index');
+
+        Route::get('/penjual/menu/tambah', [\App\Http\Controllers\Penjual\MenuController::class, 'create'])
+            ->name('penjual.menu.create');
+
+        Route::post('/penjual/menu', [\App\Http\Controllers\Penjual\MenuController::class, 'store'])
+            ->name('penjual.menu.store');
+
+        Route::get('/penjual/menu/{id}/edit', [\App\Http\Controllers\Penjual\MenuController::class, 'edit'])
+            ->name('penjual.menu.edit');
+
+        Route::put('/penjual/menu/{id}', [\App\Http\Controllers\Penjual\MenuController::class, 'update'])
+            ->name('penjual.menu.update');
+
+        Route::patch('/penjual/menu/{id}/status', [\App\Http\Controllers\Penjual\MenuController::class, 'toggleStatus'])
+            ->name('penjual.menu.toggle-status');
+
+        Route::delete('/penjual/menu/{id}', [\App\Http\Controllers\Penjual\MenuController::class, 'destroy'])
+            ->name('penjual.menu.destroy');
     });
 
     // Admin

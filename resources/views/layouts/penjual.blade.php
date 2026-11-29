@@ -22,12 +22,24 @@
         </a>
 
         <nav class="pj-nav" aria-label="Menu penjual">
-            <a href="{{ route('penjual.dashboard') }}" class="{{ request()->routeIs('penjual.dashboard') ? 'on' : '' }}">Antrean Pesanan</a>
-            <a href="#">Kelola Menu</a>
-            <a href="#">Laporan Penjualan</a>
-            <a href="#">Profil Toko</a>
-        </nav>
+            <a href="{{ route('penjual.dashboard') }}"
+            class="{{ request()->routeIs('penjual.dashboard') ? 'on' : '' }}">
+                Antrean Pesanan
+            </a>
 
+            <a href="{{ route('penjual.menu.index') }}"
+            class="{{ request()->routeIs('penjual.menu.*') ? 'on' : '' }}">
+                Kelola Menu
+            </a>
+
+            <a href="#">
+                Laporan Penjualan
+            </a>
+
+            <a href="#">
+                Profil Toko
+            </a>
+        </nav>
         @if (Route::has('logout'))
             <form method="POST" action="{{ route('logout') }}" class="pj-logout">
                 @csrf

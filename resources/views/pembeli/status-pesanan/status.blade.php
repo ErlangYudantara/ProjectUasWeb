@@ -87,8 +87,14 @@
         </div>
     @endif
 
-    {{-- KARTU UTAMA --}}
-    <main class="status-main-card">
+    {{-- KARTU UTAMA STATUS PESANAN --}}
+    <main
+        class="status-main-card"
+        id="statusMainCard"
+        data-status-url="{{ route('status-pesanan.status', $order->id) }}"
+        data-url-keluar="{{ route('stan.index') }}"
+        data-sisa-detik="{{ $sisaDetik ?? '' }}"
+    >
 
         {{-- INFORMASI TRANSAKSI --}}
         <div class="status-transaction">
@@ -146,7 +152,14 @@
         </div>
 
         @if (($sisaDetik ?? null) !== null)
-            <p class="status-closing">Halaman ini akan ditutup dalam <b id="closingTimer">--:--</b></p>
+            <p class="status-closing">
+                Halaman ini akan ditutup dalam
+                <b
+                    id="closingTimer"
+                    data-sisa-detik="{{ $sisaDetik }}"
+                    data-url-keluar="{{ route('stan.index') }}"
+                >--:--</b>
+            </p>
         @endif
 
         <div class="status-estimate">
@@ -356,59 +369,40 @@
 
 @endsection
 
+{{-- JAVASCRIPT --}}
 @push('scripts')
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    // ===== Notifikasi pembayaran otomatis hilang =====
-    const notification = document.getElementById('statusNotification');
-    const closeButton = document.getElementById('notificationClose');
 
-    if (notification) {
-        let removed = false;
+    {{-- Notifikasi pembayaran --}}
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const notification = document.getElementById('statusNotification');
+            const closeButton = document.getElementById('notificationClose');
 
-        function closeNotification() {
-            if (removed) return;
-            removed = true;
-            notification.classList.add('notification-hide');
-            setTimeout(() => notification.remove(), 300);
-        }
+            if (!notification) return;
 
-        const notificationTimer = setTimeout(closeNotification, 2000);
+            let removed = false;
 
-        closeButton?.addEventListener('click', function () {
-            clearTimeout(notificationTimer);
-            closeNotification();
+            function closeNotification() {
+                if (removed) return;
+
+                removed = true;
+                notification.classList.add('notification-hide');
+
+                setTimeout(function () {
+                    notification.remove();
+                }, 300);
+            }
+
+            const notificationTimer = setTimeout(closeNotification, 2000);
+
+            closeButton?.addEventListener('click', function () {
+                clearTimeout(notificationTimer);
+                closeNotification();
+            });
         });
-    }
+    </script>
 
-    // ===== Hitung mundur saat pesanan selesai =====
-    var statusAwal = @json($order->status_pesanan);
-    var sisa = @json($sisaDetik ?? null);
-    var elTimer = document.getElementById('closingTimer');
-    var urlStatus = @json(route('status-pesanan.status', $order->id));
-    var urlKeluar = @json(route('stan.index'));
+    {{-- AJAX status pesanan --}}
+    <script src="{{ asset('js/status-pesanan.js') }}" defer></script>
 
-    if (sisa !== null && elTimer) {
-        (function tick() {
-            if (sisa <= 0) { window.location.href = urlKeluar; return; }
-            var m = Math.floor(sisa / 60);
-            var s = String(sisa % 60).padStart(2, '0');
-            elTimer.textContent = m + ':' + s;
-            sisa--;
-            setTimeout(tick, 1000);
-        })();
-    }
-
-    // ===== Cek status tiap 15 detik; muat ulang kalau berubah =====
-    setInterval(function () {
-        fetch(urlStatus, { headers: { 'Accept': 'application/json' } })
-            .then(function (r) { return r.json(); })
-            .then(function (d) {
-                if (!d.tampil) { window.location.href = urlKeluar; return; }
-                if (d.status !== statusAwal) { window.location.reload(); }
-            })
-            .catch(function () {});
-    }, 15000);
-});
-</script>
 @endpush
