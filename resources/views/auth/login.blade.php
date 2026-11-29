@@ -130,6 +130,7 @@
         <!-- Register Link -->
         <div class="login-register">
             <p>Belum punya akun Kantin? <a href="{{ route('register') }}">Daftar di sini</a></p>
+            <p style="margin-top:6px">Punya stan di kantin? <a href="{{ route('register.penjual') }}">Daftar akun tenant</a></p>
         </div>
 
         <!-- Footer -->

@@ -8,18 +8,11 @@
 
 {{-- NAVIGASI HEADER --}}
 @section('topnav')
-    <a href="{{ route('landing') }}" class="m-nav-link">
-        Beranda
-    </a>
+    <a href="{{ route('landing') }}" class="m-nav-link">Beranda</a>
 
-    <a href="{{ route('menu.index') }}" class="m-nav-link">
-        Menu &amp; Pesanan
-    </a>
+    <a href="{{ route('stan.index') }}" class="m-nav-link">Menu &amp; Pesanan</a>
 
-    <a href="{{ route('status-pesanan.show', $order->id) }}"
-       class="m-nav-link active">
-        Status Pesanan
-    </a>
+    <a href="{{ route('status-pesanan.show', $order->id) }}" class="m-nav-link active">Status Pesanan</a>
 @endsection
 
 @section('content')
@@ -33,15 +26,13 @@
         $order->payment->status_pembayaran === 'berhasil';
 
     $kelompokStan = $order->details->groupBy(
-        fn ($detail) => $detail->menu->tenant_id
+        fn ($detail) => $detail->menu->tenant_id ?? 0
     );
 
     $daftarStatus = $order->orderTenants;
 
     $semuaStanSelesai = $daftarStatus->isNotEmpty()
-        && $daftarStatus->every(
-            fn ($stan) => $stan->status_pesanan === 'selesai'
-        );
+        && $daftarStatus->every(fn ($stan) => $stan->status_pesanan === 'selesai');
 
     $adaStanMemasak = $daftarStatus->contains(
         fn ($stan) => $stan->status_pesanan === 'sedang_disiapkan'
@@ -49,10 +40,7 @@
 
     $semuaStanSiap = $daftarStatus->isNotEmpty()
         && $daftarStatus->every(
-            fn ($stan) => in_array(
-                $stan->status_pesanan,
-                ['siap_diambil', 'selesai']
-            )
+            fn ($stan) => in_array($stan->status_pesanan, ['siap_diambil', 'selesai'])
         );
 
     $tahapMemasak = $adaStanMemasak || $semuaStanSiap || $semuaStanSelesai;
@@ -157,6 +145,10 @@
             </h1>
         </div>
 
+        @if (($sisaDetik ?? null) !== null)
+            <p class="status-closing">Halaman ini akan ditutup dalam <b id="closingTimer">--:--</b></p>
+        @endif
+
         <div class="status-estimate">
             <span>◴</span>
 
@@ -185,7 +177,7 @@
 
                 <small>
                     {{ $order->payment?->tanggal_bayar
-                        ? $order->payment->tanggal_bayar->format('H.i') . ' WIB (QRIS)'
+                        ? \Illuminate\Support\Carbon::parse($order->payment->tanggal_bayar)->format('H.i') . ' WIB (QRIS)'
                         : 'QRIS' }}
                 </small>
             </div>
@@ -241,7 +233,7 @@
 
                 @foreach($kelompokStan as $tenantId => $details)
                     @php
-                        $tenant = $details->first()->menu->tenant;
+                        $tenant = $details->first()->menu?->tenant;
                         $statusStan = $daftarStatus->firstWhere('tenant_id', $tenantId);
                     @endphp
 
@@ -300,7 +292,7 @@
                         </span>
 
                         <div class="menu-info">
-                            <strong>{{ $detail->menu->nama_menu }}</strong>
+                            <strong>{{ $detail->menu?->nama_menu ?? 'Menu dihapus' }}</strong>
 
                             @if($detail->catatan)
                                 <small>{{ $detail->catatan }}</small>
@@ -329,7 +321,7 @@
 
         {{-- TOMBOL PESAN MENU LAIN --}}
         <div class="status-actions">
-            <a href="{{ route('menu.index') }}" class="status-order-again">
+            <a href="{{ route('stan.index') }}" class="status-order-again">
                 <span>⊕</span>
                 Pesan Menu Lain
             </a>
@@ -364,34 +356,59 @@
 
 @endsection
 
-{{-- NOTIFIKASI OTOMATIS HILANG --}}
 @push('scripts')
 <script>
 document.addEventListener('DOMContentLoaded', function () {
+    // ===== Notifikasi pembayaran otomatis hilang =====
     const notification = document.getElementById('statusNotification');
     const closeButton = document.getElementById('notificationClose');
 
-    if (!notification) return;
+    if (notification) {
+        let removed = false;
 
-    let removed = false;
+        function closeNotification() {
+            if (removed) return;
+            removed = true;
+            notification.classList.add('notification-hide');
+            setTimeout(() => notification.remove(), 300);
+        }
 
-    function closeNotification() {
-        if (removed) return;
+        const notificationTimer = setTimeout(closeNotification, 2000);
 
-        removed = true;
-        notification.classList.add('notification-hide');
-
-        setTimeout(() => {
-            notification.remove();
-        }, 300);
+        closeButton?.addEventListener('click', function () {
+            clearTimeout(notificationTimer);
+            closeNotification();
+        });
     }
 
-    const notificationTimer = setTimeout(closeNotification, 2000);
+    // ===== Hitung mundur saat pesanan selesai =====
+    var statusAwal = @json($order->status_pesanan);
+    var sisa = @json($sisaDetik ?? null);
+    var elTimer = document.getElementById('closingTimer');
+    var urlStatus = @json(route('status-pesanan.status', $order->id));
+    var urlKeluar = @json(route('stan.index'));
 
-    closeButton?.addEventListener('click', function () {
-        clearTimeout(notificationTimer);
-        closeNotification();
-    });
+    if (sisa !== null && elTimer) {
+        (function tick() {
+            if (sisa <= 0) { window.location.href = urlKeluar; return; }
+            var m = Math.floor(sisa / 60);
+            var s = String(sisa % 60).padStart(2, '0');
+            elTimer.textContent = m + ':' + s;
+            sisa--;
+            setTimeout(tick, 1000);
+        })();
+    }
+
+    // ===== Cek status tiap 15 detik; muat ulang kalau berubah =====
+    setInterval(function () {
+        fetch(urlStatus, { headers: { 'Accept': 'application/json' } })
+            .then(function (r) { return r.json(); })
+            .then(function (d) {
+                if (!d.tampil) { window.location.href = urlKeluar; return; }
+                if (d.status !== statusAwal) { window.location.reload(); }
+            })
+            .catch(function () {});
+    }, 15000);
 });
 </script>
 @endpush

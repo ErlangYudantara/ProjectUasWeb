@@ -1,0 +1,29 @@
+/* Tambahan untuk pendaftaran penjual & status verifikasi (melengkapi auth.css) */
+
+/* Form daftar penjual */
+.penjual-register .register-card{max-width:560px}
+.penjual-register .register-heading{margin-bottom:22px}
+.pr-sec{display:flex;align-items:center;gap:8px;margin:20px 0 14px;padding-bottom:8px;border-bottom:1px solid #e5edff;color:var(--auth-green);font-size:14px;font-weight:700}
+.pr-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pr-opt{font-weight:500;color:var(--auth-muted)}
+@media (max-width:520px){.pr-cols{grid-template-columns:1fr;gap:0}}
+
+/* Halaman status verifikasi */
+.ps-card{width:100%;max-width:480px;padding:32px;border-radius:14px;background:#fff;text-align:center;box-shadow:0 16px 28px rgba(25,35,55,.12)}
+.ps-icon{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 16px;border-radius:50%}
+.ps-icon.menunggu{background:#fff3d6;color:#8a5a00}
+.ps-icon.ditolak{background:#fde8e6;color:#b42318}
+.ps-card h1{font-size:22px;font-weight:700;color:var(--auth-text)}
+.ps-card>p{margin-top:6px;font-size:14px;line-height:1.55;color:var(--auth-muted)}
+.ps-note{display:flex;flex-direction:column;gap:2px;margin-top:16px;padding:12px 14px;border-radius:9px;background:#fde8e6;color:#8a1c12;font-size:13px;text-align:left}
+.ps-info{margin-top:20px;padding:6px 16px;border-radius:10px;background:var(--auth-input);text-align:left}
+.ps-info div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid #dde6f7;font-size:13px}
+.ps-info div:last-child{border-bottom:0}
+.ps-info dt{color:var(--auth-muted)}
+.ps-info dd{font-weight:700;color:var(--auth-text);text-align:right}
+.ps-actions{display:flex;justify-content:center;gap:12px;margin-top:22px}
+.ps-btn{display:inline-flex;align-items:center;justify-content:center;height:42px;padding:0 20px;border:0;border-radius:9px;background:var(--auth-green);color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.ps-btn:hover{background:var(--auth-green-light)}
+.ps-btn.ghost{background:var(--auth-input);color:var(--auth-green)}
+.ps-btn.ghost:hover{background:#e0e9fb}
+.ps-card .auth-success{margin:0 0 16px;text-align:left}

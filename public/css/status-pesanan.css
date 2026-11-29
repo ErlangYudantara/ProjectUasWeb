@@ -687,3 +687,5 @@
         padding-right: 12px;
     }
 }
+.status-closing { margin-top: 6px; font-size: 13px; color: #414942; text-align: center; }
+.status-closing b { color: #0f5c35; }

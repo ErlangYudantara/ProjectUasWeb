@@ -51,6 +51,7 @@ class TenantSeeder extends Seeder
                         'jam_buka'  => $s['buka'],
                         'jam_tutup' => $s['tutup'],
                         'status'    => 'aktif',
+                        'status_verifikasi' => 'disetujui',
                     ]
                 );
             }
