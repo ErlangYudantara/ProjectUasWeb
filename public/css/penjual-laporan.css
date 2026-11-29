@@ -1,0 +1,589 @@
+/* =========================================
+   LAPORAN PENJUALAN - MITRA KANTIN UPNVJ
+========================================= */
+
+.pl-page {
+    width: 100%;
+    max-width: 100%;
+    padding: 24px 32px 32px;
+    box-sizing: border-box;
+    color: #14243a;
+    font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+/* HEADER */
+
+.pl-page-header {
+    width: 100%;
+    min-height: 78px;
+    padding: 18px 24px;
+    margin-bottom: 18px;
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: #fff;
+    border: 1px solid #edf0f5;
+    border-radius: 14px;
+}
+
+.pl-page-header h1 {
+    margin: 0;
+    color: #075c35;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.pl-download-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    min-height: 40px;
+    padding: 0 16px;
+
+    color: #fff;
+    background: #08643b;
+    border-radius: 9px;
+
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition: background 0.2s ease;
+}
+
+.pl-download-button:hover {
+    background: #064c2e;
+}
+
+/* RINGKASAN */
+
+.pl-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin-bottom: 42px;
+}
+
+.pl-summary-card {
+    position: relative;
+    min-height: 162px;
+    padding: 24px;
+    box-sizing: border-box;
+
+    background: #fff;
+    border: 1px solid #edf0f5;
+    border-radius: 14px;
+
+    box-shadow: 0 2px 5px rgba(20, 36, 58, 0.02);
+}
+
+.pl-summary-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.pl-summary-top > span {
+    color: #465047;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.pl-summary-icon {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 9px;
+}
+
+.pl-summary-icon.money {
+    color: #43866a;
+    background: #e9f1ff;
+}
+
+.pl-summary-icon.portions {
+    color: #075c35;
+    background: #dce9ff;
+}
+
+.pl-summary-icon.favorite {
+    color: #946000;
+    background: #fff0dc;
+    font-size: 22px;
+}
+
+.pl-summary-card h2 {
+    margin: 13px 0 2px;
+    color: #075c35;
+    font-size: clamp(24px, 2.6vw, 40px);
+    line-height: 1.2;
+    font-weight: 800;
+}
+
+.pl-growth {
+    margin: 5px 0 0;
+    color: #08703e;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.pl-growth span {
+    font-size: 17px;
+}
+
+.pl-portion-value {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+}
+
+.pl-portion-value h2 {
+    color: #14243a;
+}
+
+.pl-portion-value > span {
+    color: #465047;
+    font-size: 18px;
+}
+
+.pl-summary-note {
+    margin: 3px 0 0;
+    color: #7b857e;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.pl-summary-card h3.pl-best-menu {
+    overflow: hidden;
+    margin: 17px 0 5px;
+    color: #075c35;
+    font-size: 17px;
+    font-weight: 800;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pl-summary-card h3.pl-best-menu.empty {
+    color: #7b857e;
+    font-size: 15px;
+}
+
+.pl-best-badge {
+    display: inline-block;
+    padding: 4px 9px;
+
+    color: #533600;
+    background: #ffe0b4;
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: 800;
+}
+
+/* =========================================
+   GRAFIK PENJUALAN
+========================================= */
+
+.pl-chart-card {
+    width: 100%;
+    min-height: 435px;
+    padding: 32px;
+    margin-bottom: 18px;
+    box-sizing: border-box;
+
+    background: #fff;
+    border: 1px solid #edf0f5;
+    border-radius: 14px;
+}
+
+.pl-chart-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.pl-chart-header h2 {
+    margin: 0;
+    color: #14243a;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.pl-chart-legend {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.pl-chart-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #465047;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.pl-chart-legend i {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.legend-green {
+    background: #12643e;
+}
+
+.legend-orange {
+    background: #ffb638;
+}
+
+.pl-chart {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    height: 310px;
+}
+
+.pl-chart-y-axis {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 4px 0 26px;
+
+    color: #78847b;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.pl-chart-main {
+    position: relative;
+    min-width: 0;
+    height: 100%;
+}
+
+.pl-chart-grid-lines {
+    position: absolute;
+    inset: 4px 0 26px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.pl-chart-grid-lines span {
+    display: block;
+    width: 100%;
+    border-top: 1px solid #e6edfb;
+}
+
+.pl-chart-bars {
+    position: relative;
+    z-index: 1;
+
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: end;
+    gap: 12px;
+
+    height: 100%;
+}
+
+.pl-chart-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100%;
+    min-width: 0;
+}
+
+.pl-bar-area {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+    width: 100%;
+    height: calc(100% - 26px);
+}
+
+.pl-bar {
+    width: min(56px, 58%);
+    min-height: 0;
+    background: #347652;
+    border-radius: 9px 9px 0 0;
+    transition: height 0.3s ease;
+}
+
+.pl-bar.peak {
+    background: #ffb638;
+}
+
+.pl-bar-tooltip {
+    position: absolute;
+    bottom: calc(100% + 7px);
+
+    padding: 4px 9px;
+    color: #604000;
+    background: #ffbd46;
+    border-radius: 20px;
+
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.pl-chart-column > strong {
+    margin-top: 10px;
+    color: #14243a;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.pl-chart-column > small {
+    margin-top: 1px;
+    color: #7b857e;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.pl-chart-column .peak-label {
+    color: #936000;
+}
+
+/* =========================================
+   RIWAYAT TRANSAKSI
+========================================= */
+
+.pl-history-card {
+    width: 100%;
+    overflow: hidden;
+
+    background: #fff;
+    border: 1px solid #edf0f5;
+    border-radius: 14px;
+}
+
+.pl-history-header {
+    min-height: 90px;
+    padding: 28px 24px;
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+}
+
+.pl-history-header h2 {
+    margin: 0;
+    color: #14243a;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.pl-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.pl-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.pl-table thead {
+    background: #eef3ff;
+}
+
+.pl-table th {
+    padding: 14px 18px;
+    color: #465047;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.pl-table td {
+    padding: 16px 18px;
+    color: #465047;
+    border-bottom: 1px solid #edf0f5;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.pl-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.pl-table .text-right {
+    text-align: right;
+}
+
+.pl-queue-badge {
+    display: inline-block;
+    padding: 5px 11px;
+
+    color: #08643b;
+    background: #e4edff;
+    border-radius: 6px;
+
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.pl-buyer {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.pl-buyer strong {
+    color: #14243a;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.pl-buyer small {
+    color: #7b857e;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.pl-menu-details {
+    min-width: 130px;
+    color: #14243a;
+    font-size: 12px;
+}
+
+.pl-payment-badge {
+    display: inline-block;
+    padding: 5px 9px;
+
+    color: #075c35;
+    background: #e2edff;
+    border-radius: 5px;
+
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.pl-total-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+.pl-total-cell strong {
+    color: #075c35;
+    font-size: 17px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.pl-total-cell small {
+    color: #08703e;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.pl-empty {
+    padding: 35px !important;
+    color: #7b857e !important;
+    text-align: center;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1050px) {
+    .pl-summary-grid {
+        gap: 14px;
+    }
+
+    .pl-summary-card {
+        padding: 18px;
+    }
+
+    .pl-chart-card {
+        padding: 24px;
+    }
+}
+
+@media (max-width: 760px) {
+    .pl-page {
+        padding: 18px 14px;
+    }
+
+    .pl-summary-grid {
+        grid-template-columns: 1fr;
+        margin-bottom: 22px;
+    }
+
+    .pl-summary-card {
+        min-height: 140px;
+    }
+
+    .pl-chart-card {
+        min-height: 390px;
+        padding: 20px 14px;
+    }
+
+    .pl-chart-header {
+        align-items: flex-start;
+        flex-direction: column;
+        margin-bottom: 28px;
+    }
+
+    .pl-chart-legend {
+        flex-wrap: wrap;
+    }
+
+    .pl-chart {
+        grid-template-columns: 43px minmax(0, 1fr);
+        height: 270px;
+    }
+
+    .pl-chart-column > small {
+        font-size: 9px;
+    }
+
+    .pl-table {
+        min-width: 850px;
+    }
+}
+
+@media (max-width: 420px) {
+    .pl-page-header {
+        padding: 15px;
+    }
+
+    .pl-page-header h1 {
+        font-size: 19px;
+    }
+
+    .pl-download-button {
+        padding: 0 11px;
+        font-size: 12px;
+    }
+}

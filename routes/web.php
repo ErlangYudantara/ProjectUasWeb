@@ -14,6 +14,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Penjual\StatusController;
 use App\Http\Controllers\Penjual\DashboardController as PenjualDashboardController;
 use App\Http\Controllers\Penjual\OrderController as PenjualOrderController;
+use App\Http\Controllers\Penjual\LaporanController;
 use App\Http\Middleware\HanyaAdmin;
 use App\Http\Middleware\HanyaPenjual;
 use App\Http\Middleware\PenjualDisetujui;
@@ -71,7 +72,7 @@ Route::middleware('auth')->group(function () {
         Route::patch('/penjual/pesanan/{orderTenant}/status', [PenjualOrderController::class, 'updateStatus'])
             ->name('penjual.pesanan.status');
         
-                // Penjual: Kelola Menu
+        // Penjual: Kelola Menu
         Route::get('/penjual/menu', [\App\Http\Controllers\Penjual\MenuController::class, 'index'])
             ->name('penjual.menu.index');
 
@@ -92,6 +93,13 @@ Route::middleware('auth')->group(function () {
 
         Route::delete('/penjual/menu/{id}', [\App\Http\Controllers\Penjual\MenuController::class, 'destroy'])
             ->name('penjual.menu.destroy');
+        
+        // Penjual: Laporan Penjualan
+        Route::get('/penjual/laporan', [LaporanController::class, 'index'])
+            ->name('penjual.laporan.index');
+
+        Route::get('/penjual/laporan/unduh', [LaporanController::class, 'download'])
+            ->name('penjual.laporan.download');
     });
 
     // Admin
