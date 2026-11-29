@@ -12,12 +12,13 @@ class MenuController extends Controller
 {
     public function index(Request $request)
     {
+        // Menu selalu terikat ke satu stan; tanpa ?stan= kembali ke daftar stan
         $stanId = $request->integer('stan') ?: null;
         if (! $stanId) {
             return redirect()->route('stan.index');
         }
 
-        $stan = Tenant::where('status', 'aktif')->findOrFail($stanId);
+        $stan = Tenant::where('status', 'aktif')->disetujui()->findOrFail($stanId);
 
         $q          = trim((string) $request->query('q', ''));
         $kategoriId = $request->integer('kategori') ?: null;

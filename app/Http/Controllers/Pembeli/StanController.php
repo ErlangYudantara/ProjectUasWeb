@@ -13,12 +13,13 @@ class StanController extends Controller
         $q = trim((string) $request->query('q', ''));
 
         $tenants = Tenant::where('status', 'aktif')
+            ->disetujui()
             ->withCount('menus')
             ->withAvg('menus', 'rating')
             ->when($q !== '', fn ($query) => $query->where('nama_stan', 'like', '%' . addcslashes($q, '%_\\') . '%'))
             ->orderBy('id')
             ->get();
 
-        return view('stan.index', compact('tenants', 'q'));
+        return view('pembeli.stan.index', compact('tenants', 'q'));
     }
 }
