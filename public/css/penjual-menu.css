@@ -1,6 +1,5 @@
 /* =====================================================
    KELOLA MENU - MITRA KANTIN UPNVJ
-   Mengikuti layout referensi: 3 kolom dan card compact
    ===================================================== */
 
 .pm-page {
@@ -91,7 +90,7 @@
     background: #106039;
 }
 
-/* GRID CARD: WAJIB 3 KOLOM */
+/* GRID CARD: 3 KOLOM */
 
 .pm-menu-grid {
     display: grid;
@@ -132,8 +131,6 @@
     object-position: center;
 }
 
-/* Overlay foto tidak tersedia */
-
 .pm-image-overlay {
     position: absolute;
     inset: 0;
@@ -142,14 +139,11 @@
     pointer-events: none;
 }
 
-/* Badge Habis Hari Ini */
-
 .pm-badge-empty {
     position: absolute;
     z-index: 2;
     top: 50%;
     left: 50%;
-    right: auto;
     transform: translate(-50%, -50%);
     padding: 7px 17px;
     border-radius: 30px;
@@ -222,21 +216,28 @@
     color: #879087;
 }
 
-/* BAGIAN BAWAH CARD */
+/* BAGIAN BAWAH CARD: toggle kiri, pensil + sampah kanan */
 
 .pm-menu-actions {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 20px 28px;
+    gap: 12px;
+    padding: 14px 18px;
+    border-top: 1px solid #edf0f5;
+}
+
+.pm-menu-actions form {
+    margin: 0;
 }
 
 .pm-action-buttons {
     display: flex !important;
     align-items: center;
     justify-content: flex-end;
-    gap: 28px;
+    gap: 12px;
     margin-left: auto;
+    flex-shrink: 0;
 }
 
 .pm-action-buttons form {
@@ -250,36 +251,40 @@
 
 .pm-edit-button,
 .pm-delete-button {
+    width: 32px;
+    height: 32px;
     display: inline-flex !important;
     align-items: center;
     justify-content: center;
-    width: 24px;
-    height: 28px;
     padding: 0;
-    background: transparent !important;
     border: none !important;
+    border-radius: 8px;
+    background: transparent !important;
     cursor: pointer;
+    text-decoration: none;
 }
 
 .pm-edit-button {
-    color: #53645c;
+    color: #53645c !important;
 }
 
 .pm-delete-button {
     color: #dc2626 !important;
 }
 
-.pm-delete-button svg {
-    width: 22px;
-    height: 22px;
-    stroke: #dc2626;
-    display: block;
+.pm-edit-button:hover {
+    background: #eff4ff !important;
 }
 
-/* FORM STATUS */
+.pm-delete-button:hover {
+    background: #fdecea !important;
+}
 
-.pm-menu-actions form {
-    margin: 0;
+.pm-edit-button svg,
+.pm-delete-button svg {
+    width: 20px;
+    height: 20px;
+    display: block;
 }
 
 /* TOMBOL SET TERSEDIA */
@@ -302,8 +307,6 @@
     background: #0d5732;
 }
 
-/* STATUS NONAKTIF */
-
 .pm-status-inactive {
     color: #d62828;
     font-size: 11px;
@@ -322,7 +325,7 @@
     background: transparent;
     color: #075b35;
     font-family: inherit;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 700;
     white-space: nowrap;
     cursor: pointer;
@@ -351,11 +354,8 @@
     transition: left 0.25s ease;
 }
 
-/* POSISI TIDAK TERSEDIA */
-
 .pm-availability.unavailable {
     color: #d62828;
-    cursor: default;
 }
 
 .pm-availability.unavailable .pm-toggle-circle {
@@ -364,51 +364,6 @@
 
 .pm-availability.unavailable .pm-toggle-circle::before {
     left: 3px;
-}
-
-/* IKON EDIT DAN HAPUS */
-.pm-action-buttons {
-    display: flex !important;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 20px;
-    flex-shrink: 0;
-}
-
-.pm-action-buttons form {
-    display: flex !important;
-    align-items: center;
-    margin: 0;
-    padding: 0;
-}
-
-.pm-edit-button,
-.pm-delete-button {
-    width: 25px;
-    height: 30px;
-    display: inline-flex !important;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-    border: none !important;
-    background: transparent !important;
-    cursor: pointer;
-    text-decoration: none;
-}
-
-.pm-edit-button {
-    color: #53645c !important;
-}
-
-.pm-delete-button {
-    color: #dc2626 !important;
-}
-
-.pm-edit-button svg,
-.pm-delete-button svg {
-    width: 20px;
-    height: 20px;
-    display: block;
 }
 
 /* TAMBAH MENU */
@@ -802,6 +757,8 @@ body.pm-modal-open {
 @media (max-width: 650px) {
     .pm-page {
         padding: 16px 12px 30px;
+        width: 100%;
+        max-width: none;
     }
 
     .pm-menu-grid {
@@ -833,89 +790,89 @@ body.pm-modal-open {
     .pm-edit-footer {
         padding: 12px 15px;
     }
+}
+/* ===== Pop-up tambah / edit / hapus ===== */
+.pm-modal-backdrop { align-items: center; justify-content: center; }
+.pm-edit-modal, .pm-delete-modal { margin: auto; }
+.pm-edit-heading-icon { flex: 0 0 40px; }
+.pm-modal-x { line-height: 1; padding: 0 4px; }
+.pm-field .req { color: #c62828; }
+.pm-field input[type="file"] { display: none; }
 
-    /* PERLEBAR AREA KONTEN KE SISI KANAN */
+.pm-dropzone {
+    display: flex; align-items: center; gap: 15px; padding: 12px;
+    border: 2px dashed #cdd8e6; border-radius: 11px; background: #f8faff;
+}
+.pm-drop-preview {
+    width: 126px; height: 94px; flex: 0 0 126px; border-radius: 6px;
+    background: #e4edff center / cover no-repeat; color: #46534e;
+    display: flex; align-items: center; justify-content: center; font-size: 12px;
+}
+.pm-current-photo-info small { color: #68746f; font-size: 11px; line-height: 1.4; }
+.pm-upload-trigger.primary { background: #106039; color: #fff; padding: 8px 12px; font-size: 11px; }
 
-    .pm-page {
-        width: 100% !important;
-        max-width: none !important;
-    }
+.pm-stock-input { width: 90px !important; text-align: center; }
+.pm-footer-right { display: flex; gap: 10px; margin-left: auto; }
 
-    .pm-menu-grid {
-        width: 100%;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
+.pm-link-danger {
+    display: inline-flex; align-items: center; gap: 6px; border: 0; background: transparent;
+    color: #c62828; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+}
 
-    /* UKURAN TULISAN TERJUAL */
-    .pm-menu-price-row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-    }
+.pm-delete-modal p { margin: 0 0 18px; }
+.pm-delete-footer .pm-cancel-btn { background: #fff; border: 1px solid #d5deea; }
+/* ===== Notifikasi (toast) kiri atas ===== */
+.pm-toast {
+    position: fixed;
+    top: 100px;
+    right: 20px;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 300px;
+    max-width: 420px;
+    padding: 16px 18px 16px 20px;
+    background: #fff;
+    border-left: 6px solid #17683f;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(20, 36, 59, .18);
+    color: #14243b;
+    animation: pm-toast-in .3s ease;
+}
+.pm-toast.err { border-left-color: #d62828; }
 
-    .pm-menu-price-row strong {
-        font-size: 25px;
-        font-weight: 700;
-        color: #08643b;
-    }
+.pm-toast-icon {
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border: 2px solid #17683f;
+    border-radius: 50%;
+    color: #17683f;
+}
+.pm-toast.err .pm-toast-icon { border-color: #d62828; color: #d62828; }
 
-    .pm-menu-price-row small {
-        font-size: 15px;
-        font-weight: 700;
-        color: #718078;
-        white-space: nowrap;
-    }
+.pm-toast-text { flex: 1; font-size: 16px; font-weight: 600; line-height: 1.3; }
 
-    .pm-menu-actions {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 20px 28px;
-    }
+.pm-toast-close {
+    border: 0;
+    background: transparent;
+    color: #14243b;
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 2px;
+}
 
-    .pm-action-buttons {
-        display: flex !important;
-        align-items: center;
-        justify-content: flex-end;
-        gap: 28px;
-        margin-left: auto;
-    }
+.pm-toast.hide { opacity: 0; transform: translateX(20px); transition: .3s ease; }
 
-    .pm-action-buttons form {
-        display: flex !important;
-        align-items: center;
-        justify-content: center;
-        width: auto !important;
-        margin: 0;
-        padding: 0;
-    }
+@keyframes pm-toast-in {
+    from { opacity: 0; transform: translateX(20px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
 
-    .pm-edit-button,
-    .pm-delete-button {
-        display: inline-flex !important;
-        align-items: center;
-        justify-content: center;
-        width: 24px;
-        height: 28px;
-        padding: 0;
-        background: transparent !important;
-        border: none !important;
-        cursor: pointer;
-    }
-
-    .pm-edit-button {
-        color: #53645c;
-    }
-
-    .pm-delete-button {
-        color: #dc2626 !important;
-    }
-
-    .pm-delete-button svg {
-        width: 22px;
-        height: 22px;
-        stroke: #dc2626;
-        display: block;
-    }
+@media (max-width: 650px) {
+    .pm-toast { left: 12px; right: 12px; min-width: 0; max-width: none; top: 12px; }
 }

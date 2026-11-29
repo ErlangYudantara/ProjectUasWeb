@@ -235,27 +235,25 @@ class MenuController extends Controller
      * Menghapus menu.
      */
     public function destroy($id)
-    {
-        $tenant = $this->tenant();
+{
+    $tenant = $this->tenant();
 
-        $menu = Menu::where('tenant_id', $tenant->id)
-            ->findOrFail($id);
+    $menu = Menu::where('tenant_id', $tenant->id)->findOrFail($id);
 
-        if ($menu->orderDetails()->exists()) {
-            return back()->with(
-                'error',
-                'Menu ini sudah memiliki riwayat pesanan sehingga tidak dapat dihapus.'
-            );
-        }
-
-        if ($menu->foto && !str_starts_with($menu->foto, 'images/')) {
+    // withTrashed: hitung juga riwayat pada menu yang sudah soft delete
+    if ($menu->orderDetails()->exists()) {
+        // Sudah pernah dipesan: soft delete supaya riwayat pesanan tetap utuh
+        $menu->delete();
+    } else {
+        // Belum pernah dipesan: hapus permanen beserta fotonya
+        if ($menu->foto && ! str_starts_with($menu->foto, 'images/')) {
             Storage::disk('public')->delete($menu->foto);
         }
-
-        $menu->delete();
-
-        return redirect()
-            ->route('penjual.menu.index')
-            ->with('success', 'Menu berhasil dihapus.');
+        $menu->forceDelete();
     }
+
+    return redirect()
+        ->route('penjual.menu.index')
+        ->with('success', 'Menu berhasil dihapus.');
+}
 }
