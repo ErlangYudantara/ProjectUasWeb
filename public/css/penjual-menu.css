@@ -1,0 +1,921 @@
+/* =====================================================
+   KELOLA MENU - MITRA KANTIN UPNVJ
+   Mengikuti layout referensi: 3 kolom dan card compact
+   ===================================================== */
+
+.pm-page {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 26px 30px 35px;
+    color: #14243b;
+    box-sizing: border-box;
+}
+
+.pm-page *,
+.pm-page *::before,
+.pm-page *::after {
+    box-sizing: border-box;
+}
+
+/* JUDUL */
+
+.pm-page-title {
+    background: #fff;
+    border-radius: 13px;
+    padding: 24px;
+    margin-bottom: 22px;
+}
+
+.pm-page-title h1 {
+    margin: 0;
+    color: #126039;
+    font-size: 29px;
+    font-weight: 700;
+}
+
+/* ALERT */
+
+.pm-alert {
+    padding: 12px 16px;
+    border-radius: 9px;
+    margin-bottom: 16px;
+    font-size: 13px;
+}
+
+.pm-alert.success {
+    background: #e8f7ed;
+    color: #126039;
+}
+
+.pm-alert.error {
+    background: #fff0f0;
+    color: #c62828;
+}
+
+/* FILTER KATEGORI */
+
+.pm-filter {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #fff;
+    padding: 13px 15px;
+    border-radius: 13px;
+    margin-bottom: 22px;
+}
+
+.pm-filter-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 33px;
+    padding: 0 16px;
+    border-radius: 30px;
+    background: #e9efff;
+    color: #14243b;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: 0.2s ease;
+}
+
+.pm-filter-item:hover {
+    background: #dce7fb;
+}
+
+.pm-filter-item.active {
+    color: #fff;
+    background: #106039;
+}
+
+/* GRID CARD: WAJIB 3 KOLOM */
+
+.pm-menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    align-items: stretch;
+}
+
+/* CARD MENU */
+
+.pm-menu-card {
+    min-width: 0;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #edf0f5;
+    border-radius: 13px;
+    box-shadow: 0 2px 7px rgba(20, 36, 59, 0.035);
+    display: flex;
+    flex-direction: column;
+}
+
+/* FOTO */
+
+.pm-menu-image {
+    width: 100%;
+    height: 189px;
+    flex: 0 0 189px;
+    position: relative;
+    overflow: hidden;
+    background: #e9eff8;
+}
+
+.pm-menu-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Overlay foto tidak tersedia */
+
+.pm-image-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: rgba(0, 0, 0, 0.4);
+    pointer-events: none;
+}
+
+/* Badge Habis Hari Ini */
+
+.pm-badge-empty {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: 50%;
+    right: auto;
+    transform: translate(-50%, -50%);
+    padding: 7px 17px;
+    border-radius: 30px;
+    background: #d93636;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* INFORMASI MENU */
+
+.pm-menu-content {
+    flex: 1;
+    min-height: 154px;
+    padding: 15px 16px 13px;
+    display: flex;
+    flex-direction: column;
+}
+
+.pm-menu-category {
+    color: #ad6900;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.pm-menu-content h2 {
+    color: #14243b;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 0 0 6px;
+}
+
+.pm-menu-description {
+    color: #68746f;
+    font-size: 12px;
+    line-height: 1.45;
+    margin: 0 0 12px;
+}
+
+.pm-menu-price-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.pm-menu-price-row strong {
+    color: #126039;
+    font-size: 20px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.pm-menu-price-row small {
+    color: #748078;
+    font-size: 10px;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.pm-menu-price-row .pm-stock-empty {
+    color: #d62828;
+}
+
+.pm-menu-price-row .pm-price-unavailable {
+    color: #879087;
+}
+
+/* BAGIAN BAWAH CARD */
+
+.pm-menu-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 28px;
+}
+
+.pm-action-buttons {
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 28px;
+    margin-left: auto;
+}
+
+.pm-action-buttons form {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: auto !important;
+    margin: 0;
+    padding: 0;
+}
+
+.pm-edit-button,
+.pm-delete-button {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 28px;
+    padding: 0;
+    background: transparent !important;
+    border: none !important;
+    cursor: pointer;
+}
+
+.pm-edit-button {
+    color: #53645c;
+}
+
+.pm-delete-button {
+    color: #dc2626 !important;
+}
+
+.pm-delete-button svg {
+    width: 22px;
+    height: 22px;
+    stroke: #dc2626;
+    display: block;
+}
+
+/* FORM STATUS */
+
+.pm-menu-actions form {
+    margin: 0;
+}
+
+/* TOMBOL SET TERSEDIA */
+
+.pm-set-available {
+    min-height: 36px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 9px;
+    background: #17683f;
+    color: #fff;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.pm-set-available:hover {
+    background: #0d5732;
+}
+
+/* STATUS NONAKTIF */
+
+.pm-status-inactive {
+    color: #d62828;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* TOGGLE KETERSEDIAAN */
+
+.pm-availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #075b35;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.pm-toggle-circle {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 25px;
+    flex: 0 0 44px;
+    border-radius: 30px;
+    background: #17683f;
+    transition: background 0.25s ease;
+}
+
+.pm-toggle-circle::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 22px;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: #fff;
+    transition: left 0.25s ease;
+}
+
+/* POSISI TIDAK TERSEDIA */
+
+.pm-availability.unavailable {
+    color: #d62828;
+    cursor: default;
+}
+
+.pm-availability.unavailable .pm-toggle-circle {
+    background: #eaf0ff;
+}
+
+.pm-availability.unavailable .pm-toggle-circle::before {
+    left: 3px;
+}
+
+/* IKON EDIT DAN HAPUS */
+.pm-action-buttons {
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 20px;
+    flex-shrink: 0;
+}
+
+.pm-action-buttons form {
+    display: flex !important;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+
+.pm-edit-button,
+.pm-delete-button {
+    width: 25px;
+    height: 30px;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: none !important;
+    background: transparent !important;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.pm-edit-button {
+    color: #53645c !important;
+}
+
+.pm-delete-button {
+    color: #dc2626 !important;
+}
+
+.pm-edit-button svg,
+.pm-delete-button svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+}
+
+/* TAMBAH MENU */
+
+.pm-add-card {
+    min-height: 395px;
+    padding: 20px;
+    border: 2px dashed #bdcdbf;
+    border-radius: 13px;
+    background: #f5f8ff;
+    text-decoration: none;
+    color: #14243b;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: 0.2s ease;
+}
+
+.pm-add-card:hover {
+    background: #edf4ff;
+    border-color: #126039;
+}
+
+.pm-add-icon,
+.pm-add-circle {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: #e1eee9;
+    color: #126039;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.pm-add-card strong {
+    font-size: 18px;
+    margin-bottom: 7px;
+}
+
+.pm-add-card p {
+    max-width: 230px;
+    margin: 0;
+    color: #66716c;
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+/* EMPTY STATE */
+
+.pm-empty {
+    grid-column: 1 / -1;
+    padding: 40px 20px;
+    background: #fff;
+    border-radius: 13px;
+    text-align: center;
+}
+
+/* =====================================================
+   MODAL
+   ===================================================== */
+
+.pm-modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    width: 100%;
+    height: 100%;
+    padding: 25px;
+    background: rgba(24, 38, 49, 0.53);
+    backdrop-filter: blur(5px);
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+}
+
+.pm-modal-backdrop.pm-modal-active {
+    display: flex;
+}
+
+body.pm-modal-open {
+    overflow: hidden;
+}
+
+.pm-edit-modal {
+    width: 100%;
+    max-width: 660px;
+    max-height: calc(100vh - 50px);
+    background: #fff;
+    border-radius: 13px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.2);
+}
+
+.pm-edit-header {
+    min-height: 76px;
+    padding: 15px 24px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    background: #eef3ff;
+    border-bottom: 1px solid #dfe5ed;
+}
+
+.pm-edit-heading-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 9px;
+    background: #106039;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pm-edit-header h2 {
+    flex: 1;
+    margin: 0;
+    color: #14243b;
+    font-size: 20px;
+}
+
+.pm-modal-x {
+    border: 0;
+    background: transparent;
+    color: #46534e;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+.pm-edit-body {
+    padding: 22px 25px;
+    overflow-y: auto;
+}
+
+.pm-field {
+    margin-bottom: 17px;
+}
+
+.pm-field > label {
+    display: block;
+    color: #14243b;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.pm-field input[type="text"],
+.pm-field input[type="number"],
+.pm-field select,
+.pm-field textarea {
+    width: 100%;
+    min-height: 39px;
+    padding: 9px 12px;
+    border: 1px solid #d5deea;
+    border-radius: 8px;
+    background: #eef3ff;
+    color: #24354c;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.pm-field textarea {
+    min-height: 77px;
+    resize: vertical;
+}
+
+.pm-current-photo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px;
+    border: 1px solid #dce4e8;
+    border-radius: 11px;
+    background: #f8faff;
+}
+
+.pm-current-photo > img {
+    width: 126px;
+    height: 94px;
+    flex: 0 0 126px;
+    border-radius: 5px;
+    object-fit: cover;
+}
+
+.pm-current-photo-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.pm-photo-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.pm-upload-trigger {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 9px;
+    border-radius: 6px;
+    background: #e7efff;
+    color: #126039;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.pm-upload-trigger input {
+    display: none;
+}
+
+.pm-edit-two-col,
+.pm-options-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.pm-price-input {
+    min-height: 39px;
+    padding: 0 11px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    border: 1px solid #d5deea;
+    border-radius: 8px;
+    background: #eef3ff;
+}
+
+.pm-price-input input {
+    min-width: 0;
+    border: 0;
+    background: transparent;
+}
+
+.pm-options-panel {
+    margin: 3px 0 17px;
+    padding: 13px;
+    border: 1px solid #dce4ee;
+    border-radius: 9px;
+    background: #f5f8ff;
+}
+
+.pm-options-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 13px;
+}
+
+.pm-choice-pills,
+.pm-choice-radio {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pm-choice-pills input {
+    display: none;
+}
+
+.pm-choice-pills span {
+    display: inline-block;
+    padding: 6px 9px;
+    border-radius: 5px;
+    background: #e4edff;
+    color: #24354c;
+    font-size: 10px;
+}
+
+.pm-choice-pills input:checked + span {
+    background: #106039;
+    color: #fff;
+}
+
+.pm-recommendation {
+    min-height: 41px;
+    display: flex;
+    align-items: center;
+    padding: 9px 12px;
+    border: 1px solid #dce4ee;
+    border-radius: 8px;
+    background: #eef3ff;
+    color: #24354c;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.pm-edit-footer {
+    padding: 14px 25px;
+    border-top: 1px solid #e7ebef;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #fff;
+}
+
+.pm-edit-footer button,
+.pm-delete-footer button {
+    min-height: 37px;
+    padding: 0 17px;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.pm-cancel-btn {
+    border: 0;
+    background: #e8efff;
+    color: #24354c;
+}
+
+.pm-save-btn {
+    border: 0;
+    background: #106039;
+    color: #fff;
+}
+
+.pm-delete-modal {
+    width: 100%;
+    max-width: 440px;
+    padding: 25px 24px;
+    border-radius: 13px;
+    background: #fff;
+    text-align: center;
+}
+
+.pm-delete-symbol {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #ffe0dd;
+}
+
+.pm-delete-modal h2 {
+    margin: 0 0 9px;
+    color: #14243b;
+    font-size: 20px;
+}
+
+.pm-delete-modal > p {
+    color: #657168;
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.pm-delete-note {
+    padding: 11px;
+    margin-bottom: 19px;
+    border-radius: 8px;
+    background: #eef3ff;
+    text-align: left;
+}
+
+.pm-delete-footer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 11px;
+}
+
+.pm-confirm-delete {
+    border: 0;
+    background: #bd1e1e;
+    color: #fff;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1050px) {
+    .pm-menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .pm-page {
+        padding: 16px 12px 30px;
+    }
+
+    .pm-menu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pm-menu-image {
+        height: 220px;
+        flex-basis: 220px;
+    }
+
+    .pm-edit-two-col,
+    .pm-options-columns {
+        grid-template-columns: 1fr;
+    }
+
+    .pm-modal-backdrop {
+        padding: 10px;
+    }
+
+    .pm-edit-modal {
+        max-height: calc(100vh - 20px);
+    }
+
+    .pm-edit-body {
+        padding: 16px;
+    }
+
+    .pm-edit-footer {
+        padding: 12px 15px;
+    }
+
+    /* PERLEBAR AREA KONTEN KE SISI KANAN */
+
+    .pm-page {
+        width: 100% !important;
+        max-width: none !important;
+    }
+
+    .pm-menu-grid {
+        width: 100%;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    /* UKURAN TULISAN TERJUAL */
+    .pm-menu-price-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .pm-menu-price-row strong {
+        font-size: 25px;
+        font-weight: 700;
+        color: #08643b;
+    }
+
+    .pm-menu-price-row small {
+        font-size: 15px;
+        font-weight: 700;
+        color: #718078;
+        white-space: nowrap;
+    }
+
+    .pm-menu-actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 28px;
+    }
+
+    .pm-action-buttons {
+        display: flex !important;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 28px;
+        margin-left: auto;
+    }
+
+    .pm-action-buttons form {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        width: auto !important;
+        margin: 0;
+        padding: 0;
+    }
+
+    .pm-edit-button,
+    .pm-delete-button {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 28px;
+        padding: 0;
+        background: transparent !important;
+        border: none !important;
+        cursor: pointer;
+    }
+
+    .pm-edit-button {
+        color: #53645c;
+    }
+
+    .pm-delete-button {
+        color: #dc2626 !important;
+    }
+
+    .pm-delete-button svg {
+        width: 22px;
+        height: 22px;
+        stroke: #dc2626;
+        display: block;
+    }
+}

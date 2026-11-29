@@ -6,7 +6,14 @@ use Illuminate\Database\Eloquent\Model;
 
 class OrderDetail extends Model
 {
-    protected $fillable = ['order_id', 'menu_id', 'jumlah', 'harga', 'subtotal'];
+    protected $fillable = [
+        'order_id',
+        'menu_id',
+        'jumlah',
+        'harga',
+        'subtotal',
+        'catatan',
+    ];
 
     public function order()
     {
