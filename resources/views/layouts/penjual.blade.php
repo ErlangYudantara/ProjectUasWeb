@@ -32,7 +32,8 @@
                 Kelola Menu
             </a>
 
-            <a href="#">
+            <a href="{{ route('penjual.laporan.index') }}"
+            class="{{ request()->routeIs('penjual.laporan.*') ? 'active' : '' }}">
                 Laporan Penjualan
             </a>
 
