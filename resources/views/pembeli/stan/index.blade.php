@@ -27,13 +27,11 @@
         <div class="s-grid">
             @foreach ($tenants as $t)
                 @php
-                    $foto = $t->foto_stan ?: $t->foto;
-                    $foto = $foto ? (str_starts_with($foto, 'http') ? $foto : asset($foto)) : asset('images/kantin.jpg');
                     $rating = $t->menus_avg_rating;
                 @endphp
                 <article class="s-card">
                     <div class="s-photo">
-                        <img src="{{ $foto }}" alt="{{ $t->nama_stan }}" loading="lazy">
+                        <img src="{{ $t->foto_url }}" alt="{{ $t->nama_stan }}" loading="lazy">
                         <span class="s-open"><x-icon name="timer" :size="12" /> BUKA</span>
                         @if ($rating)
                             <span class="s-rate"><x-icon name="star" :size="12" /> {{ number_format($rating, 1) }}</span>

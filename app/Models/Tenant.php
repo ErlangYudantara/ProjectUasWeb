@@ -38,4 +38,16 @@ class Tenant extends Model
     {
         return $this->hasMany(Order::class);
     }
+
+    /** Foto stan; foto bawaan ada di public/images, hasil upload di storage. */
+    public function getFotoUrlAttribute(): string
+    {
+        if (! $this->foto) {
+            return asset('images/logo-upnvj.png');
+        }
+
+        return str_starts_with($this->foto, 'images/')
+            ? asset($this->foto)
+            : asset('storage/' . $this->foto);
+    }
 }
