@@ -3,9 +3,11 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Menu extends Model
 {
+    use SoftDeletes;
     protected $fillable = [
         'tenant_id', 'category_id', 'nama_menu', 'deskripsi', 'harga', 'stok',
         'foto', 'label', 'label_tipe', 'rating', 'jumlah_ulasan', 'status',
