@@ -37,9 +37,11 @@
                 Laporan Penjualan
             </a>
 
-            <a href="#">
+            <a href="{{ route('penjual.profil.index') }}"
+             class="{{ request()->routeIs('penjual.profil.*') ? 'on' : '' }}">
                 Profil Toko
             </a>
+
         </nav>
         @if (Route::has('logout'))
             <form method="POST" action="{{ route('logout') }}" class="pj-logout">

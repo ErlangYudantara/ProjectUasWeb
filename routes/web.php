@@ -18,6 +18,7 @@ use App\Http\Controllers\Penjual\LaporanController;
 use App\Http\Middleware\HanyaAdmin;
 use App\Http\Middleware\HanyaPenjual;
 use App\Http\Middleware\PenjualDisetujui;
+use App\Http\Controllers\Penjual\TenantController as PenjualTenantController;
 
 // Landing Page
 Route::get('/', [LandingController::class, 'index'])->name('landing');
@@ -67,6 +68,9 @@ Route::middleware('auth')->group(function () {
     Route::middleware(PenjualDisetujui::class)->group(function () {
         Route::get('/penjual/dashboard', [PenjualDashboardController::class, 'index'])
             ->name('penjual.dashboard');
+    
+    Route::put('/penjual/profil/password', [PenjualTenantController::class, 'updatePassword'])
+    ->name('penjual.profil.password');
 
         // {orderTenant} = id baris order_tenants (status per stan)
         Route::patch('/penjual/pesanan/{orderTenant}/status', [PenjualOrderController::class, 'updateStatus'])
@@ -100,6 +104,12 @@ Route::middleware('auth')->group(function () {
 
         Route::get('/penjual/laporan/unduh', [LaporanController::class, 'download'])
             ->name('penjual.laporan.download');
+        
+         // Penjual: Profil Toko
+        Route::get('/penjual/profil', [PenjualTenantController::class, 'edit'])
+            ->name('penjual.profil.index');
+        Route::put('/penjual/profil', [PenjualTenantController::class, 'update'])
+            ->name('penjual.profil.update');
     });
 
     // Admin

@@ -29,19 +29,18 @@ class Menu extends Model
     {
         return $this->hasMany(OrderDetail::class);
     }
-
-    /** Foto menu; kalau kosong pakai foto stan, lalu logo. */
+    /** Foto menu; kalau belum diunggah tampil logo. */
     public function getFotoUrlAttribute(): string
     {
-        $path = $this->foto ?: optional($this->tenant)->foto;
-
-        if (! $path) {
-            return asset('images/logo-upnvj.png');
-        }
-
-        return str_starts_with($path, 'images/') ? asset($path) : asset('storage/' . $path);
+    if (! $this->foto) {
+        return asset('images/logo-upnvj.png');
     }
 
+    return str_starts_with($this->foto, 'images/')
+        ? asset($this->foto)
+        : asset('storage/' . $this->foto);
+    }
+    
     /** 1200 -> "1.2k" */
     public function getUlasanSingkatAttribute(): string
     {
