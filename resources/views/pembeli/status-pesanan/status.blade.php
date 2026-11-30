@@ -256,7 +256,7 @@
                         </strong>
 
                         <p>
-                            {{ $tenant->lokasi ?? 'Lokasi stan belum tersedia' }}
+                            {{ $tenant->lokasi ?? 'Kantin UPNVJ' }}
                         </p>
 
                         <small>
