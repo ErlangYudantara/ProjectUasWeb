@@ -17,9 +17,6 @@
                 $jamTutup = $stanTunggal->jam_tutup ?? null;
             @endphp
             <span class="m-open"><x-icon name="zap" :size="12" /> BUKA @if ($jamBuka && $jamTutup)&bull; {{ str_replace(':', '.', substr($jamBuka, 0, 5)) }} - {{ str_replace(':', '.', substr($jamTutup, 0, 5)) }} WIB @endif</span>
-            @if ($stanTunggal->lokasi ?? null)
-                <span class="m-loc">&bull; {{ $stanTunggal->lokasi }}</span>
-            @endif
         </div>
         <h1>{{ $stanTunggal->nama_stan }}</h1>
         <p>Pesan makanan &amp; minuman langsung tanpa antre. Ambil dengan nomor token saat pesanan siap saji.</p>

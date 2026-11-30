@@ -103,33 +103,36 @@ class LaporanController extends Controller
             ->sortByDesc('jumlah')
             ->first();
 
-        // Grafik penjualan per jam.
-        $jamGrafik = [8, 10, 12, 13, 15];
+        // Grafik penjualan per 2 jam (07.00 - 20.59).
+        $slotGrafik = [
+            7  => 'Sarapan',
+            9  => 'Pagi',
+            11 => 'Makan Siang',
+            13 => 'Siang Lanjut',
+            15 => 'Sore',
+            17 => 'Petang',
+            19 => 'Malam',
+        ];
 
         $grafikPenjualan = [];
 
-        foreach ($jamGrafik as $jam) {
+        foreach ($slotGrafik as $jamMulai => $keterangan) {
             $pendapatanJam = 0;
 
             foreach ($transaksiHariIni as $item) {
                 $waktu = $item->order->created_at;
 
-                if ($waktu && $waktu->hour === $jam) {
+                // Slot mencakup jamMulai dan satu jam sesudahnya.
+                if ($waktu && $waktu->hour >= $jamMulai && $waktu->hour < $jamMulai + 2) {
                     $pendapatanJam += $ambilDetailStan($item)->sum('subtotal');
                 }
             }
 
             $grafikPenjualan[] = [
-                'jam' => sprintf('%02d.00', $jam),
+                'jam' => sprintf('%02d.00', $jamMulai),
                 'pendapatan' => $pendapatanJam,
-                'keterangan' => match ($jam) {
-                    8 => 'Sarapan',
-                    10 => 'Rehat Pagi',
-                    12 => 'Makan Siang',
-                    13 => 'Siang Lanjut',
-                    15 => 'Sore',
-                    default => '',
-                },
+                'keterangan' => $keterangan,
+                'puncak' => $jamMulai === 11,
             ];
         }
 
@@ -141,7 +144,7 @@ class LaporanController extends Controller
         // Riwayat transaksi terbaru.
         $riwayatTransaksi = $this->transaksiStan($tenant->id)
             ->take(3);
-            
+
         return view('penjual.laporan.index', compact(
             'tenant',
             'totalPendapatan',

@@ -115,7 +115,7 @@
     <section class="pl-chart-card">
 
         <div class="pl-chart-header">
-            <h2>Grafik Penjualan Per Jam (Hari Ini)</h2>
+            <h2>Grafik Penjualan Per 2 Jam (Hari Ini)</h2>
 
             <div class="pl-chart-legend">
                 <span>
@@ -160,7 +160,7 @@
                                 ? max($tinggi, 5)
                                 : 0;
 
-                            $isPeak = $data['jam'] === '12.00';
+                            $isPeak = $data['puncak'] ?? false;
                         @endphp
 
                         <div class="pl-chart-column">
