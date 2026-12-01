@@ -76,6 +76,9 @@ class LoginController extends Controller
         $user = Auth::user();
 
         // Redirect berdasarkan role
+        if ($user->role === 'admin') {
+    return redirect()->route('admin.dashboard');
+}
         if ($user->role === 'pembeli') {
             return redirect()->route('pembeli.dashboard');
         }
