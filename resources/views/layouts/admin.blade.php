@@ -21,8 +21,8 @@
     <nav class="ad-nav">
         <a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.dashboard*') ? 'on' : '' }}">Dashboard</a>
         <a href="{{ route('admin.validasi') }}" class="{{ request()->routeIs('admin.validasi*') ? 'on' : '' }}">Validasi Akun Mitra</a>
-        <a href="#" class="{{ request()->routeIs('admin.status*') ? 'on' : '' }}">Status Stan</a>
-        <a href="#" class="{{ request()->routeIs('admin.profil*') ? 'on' : '' }}">Profil Super Admin</a>
+        <a href="{{ route('admin.status-stan') }}" class="{{ request()->routeIs('admin.status-stan*') ? 'on' : '' }}">Status Stan </a>
+        <a href="{{ route('admin.profil') }}"class="{{ request()->routeIs('admin.profil*') ? 'on' : '' }}">Profil Super Admin</a>    
     </nav>
 
     <form method="POST" action="{{ route('logout') }}" class="ad-logout">
