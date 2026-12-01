@@ -117,9 +117,10 @@ Route::middleware('auth')->group(function () {
     });
 
         // Admin
-    Route::middleware(HanyaAdmin::class)->prefix('admin')->name('admin.')->group(function () {
+        Route::middleware(HanyaAdmin::class)->prefix('admin')->name('admin.')->group(function () {
         Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
         Route::get('/dashboard/unduh', [AdminDashboardController::class, 'unduh'])->name('dashboard.unduh');
+        Route::get('notifikasi', [\App\Http\Controllers\Admin\NotifikasiController::class, 'index'])->name('notifikasi');
 
         // Validasi akun mitra
         Route::get('/validasi', [ValidasiController::class, 'index'])->name('validasi');

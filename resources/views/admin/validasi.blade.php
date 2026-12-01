@@ -17,13 +17,6 @@
     <span class="vm-pending">{{ $menunggu }} Menunggu Validasi</span>
 </header>
 
-@if (session('success'))
-    <div class="vm-alert ok" role="status">{{ session('success') }}</div>
-@endif
-@if (session('error') || $errors->has('catatan'))
-    <div class="vm-alert err" role="alert">{{ session('error') ?: $errors->first('catatan') }}</div>
-@endif
-
 <nav class="vm-tabs" aria-label="Status validasi">
     <a href="{{ route('admin.validasi', ['tab' => 'menunggu']) }}" class="{{ $tab === 'menunggu' ? 'on' : '' }}">Menunggu <span class="n hot">{{ $menunggu }}</span></a>
     <a href="{{ route('admin.validasi', ['tab' => 'disetujui']) }}" class="{{ $tab === 'disetujui' ? 'on' : '' }}">Disetujui <span class="n">{{ $disetujui }}</span></a>
@@ -70,10 +63,14 @@
                                 @endif
 
                                 @if (in_array($t->status_verifikasi, ['menunggu', 'ditolak'], true))
-                                    <form method="POST" action="{{ route('admin.validasi.setujui', $t) }}"
-                                          data-confirm="Setujui {{ $t->nama_stan }}? Penjual akan bisa mulai berjualan.">
+                                    <form method="POST" action="{{ route('admin.validasi.setujui', $t->id) }}"
+                                          class="vm-inline"
+                                          data-confirm-judul="Setujui Mitra Ini?"
+                                          data-confirm-teks="Stan {{ $t->nama_stan }} akan aktif dan bisa mulai berjualan."
+                                          data-confirm-ok="Ya, Setujui"
+                                          data-confirm-tipe="success">
                                         @csrf
-                                        <button type="submit" class="vm-btn solid">Setujui</button>
+                                        <button type="submit" class="vm-btn">Setujui</button>
                                     </form>
                                 @else
                                     <span class="vm-dash">&mdash;</span>
@@ -115,19 +112,22 @@
     </footer>
 </section>
 
-{{-- Dialog alasan penolakan --}}
+{{-- Popup tolak pendaftaran (dengan alasan) --}}
 <dialog id="tolakDialog" class="vm-dialog" aria-labelledby="tolakJudul">
     <form method="POST" id="tolakForm">
         @csrf
-        <h2 id="tolakJudul">Tolak Pendaftaran</h2>
-        <p>Stan: <strong id="tolakNama"></strong></p>
+        <div class="ad-modal-icon danger">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg>
+        </div>
+        <h2 id="tolakJudul">Tolak Pendaftaran Ini?</h2>
+        <p class="vm-dialog-sub">Pendaftaran <strong id="tolakNama"></strong> akan ditolak dan mitra akan diberi tahu.</p>
 
         <label for="alasan">Alasan penolakan <span>(akan dilihat penjual)</span></label>
         <textarea id="alasan" name="catatan" rows="4" minlength="5" maxlength="255" required placeholder="Contoh: Nama stan tidak sesuai dengan data kantin."></textarea>
 
         <div class="vm-dialog-actions">
-            <button type="button" class="vm-btn ghost" data-close>Batal</button>
-            <button type="submit" class="vm-btn danger">Tolak Pendaftaran</button>
+            <button type="button" class="ad-m-btn ghost" data-close>Batal</button>
+            <button type="submit" class="ad-m-btn danger">Ya, Tolak</button>
         </div>
     </form>
 </dialog>
@@ -155,11 +155,9 @@
         });
         dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
 
-        document.querySelectorAll('form[data-confirm]').forEach(function (f) {
-            f.addEventListener('submit', function (e) {
-                if (!window.confirm(f.dataset.confirm)) e.preventDefault();
-            });
-        });
+        @if ($errors->has('catatan'))
+            if (window.adToast) adToast(@json($errors->first('catatan')), { tipe: 'error' });
+        @endif
     })();
 </script>
 @endpush

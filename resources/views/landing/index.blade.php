@@ -10,7 +10,7 @@
         <x-icon name="leaf" :size="14" /> Green Campus &bull; UPN Veteran Jakarta
     </span>
 
-    <h1>Kantin Digital UPN Veteran Jakarta</h1>
+    <h1>Kantin Digitssswal UPN Veteran Jakarta</h1>
     <p class="hero-text">
         Pesan santapan favorit langsung dari stan kantin kampus tanpa antre. Hemat waktu kuliah,
         higienis, dan dukung gerakan ramah lingkungan Green Campus.
