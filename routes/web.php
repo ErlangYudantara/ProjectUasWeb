@@ -19,6 +19,9 @@ use App\Http\Middleware\HanyaAdmin;
 use App\Http\Middleware\HanyaPenjual;
 use App\Http\Middleware\PenjualDisetujui;
 use App\Http\Controllers\Penjual\TenantController as PenjualTenantController;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\ValidasiController;
+
 
 // Landing Page
 Route::get('/', [LandingController::class, 'index'])->name('landing');
@@ -112,10 +115,15 @@ Route::middleware('auth')->group(function () {
             ->name('penjual.profil.update');
     });
 
-    // Admin
-    Route::middleware(HanyaAdmin::class)->group(function () {
-        Route::get('/admin/dashboard', fn () => 'Dashboard admin belum dibuat.')
-            ->name('admin.dashboard');
+        // Admin
+    Route::middleware(HanyaAdmin::class)->prefix('admin')->name('admin.')->group(function () {
+        Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
+        Route::get('/dashboard/unduh', [AdminDashboardController::class, 'unduh'])->name('dashboard.unduh');
+
+        // Validasi akun mitra
+        Route::get('/validasi', [ValidasiController::class, 'index'])->name('validasi');
+        Route::post('/validasi/{tenant}/setujui', [ValidasiController::class, 'setujui'])->name('validasi.setujui');
+        Route::post('/validasi/{tenant}/tolak', [ValidasiController::class, 'tolak'])->name('validasi.tolak');
     });
 
     // Profil
