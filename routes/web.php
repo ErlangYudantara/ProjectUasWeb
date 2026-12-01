@@ -21,7 +21,8 @@ use App\Http\Middleware\PenjualDisetujui;
 use App\Http\Controllers\Penjual\TenantController as PenjualTenantController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\ValidasiController;
-
+use App\Http\Controllers\Admin\StatusStanController;
+use App\Http\Controllers\Admin\ProfileController as AdminProfileController;
 
 // Landing Page
 Route::get('/', [LandingController::class, 'index'])->name('landing');
@@ -124,6 +125,23 @@ Route::middleware('auth')->group(function () {
         Route::get('/validasi', [ValidasiController::class, 'index'])->name('validasi');
         Route::post('/validasi/{tenant}/setujui', [ValidasiController::class, 'setujui'])->name('validasi.setujui');
         Route::post('/validasi/{tenant}/tolak', [ValidasiController::class, 'tolak'])->name('validasi.tolak');
+        // Status Stan
+        Route::get('/status-stan', [StatusStanController::class, 'index'])
+            ->name('status-stan');
+
+        Route::patch('/status-stan/{tenant}/toggle', [StatusStanController::class, 'toggleStatus'])
+            ->name('status-stan.toggle');
+
+        // Profil Super Admin
+        Route::get('/profil', [AdminProfileController::class, 'index'])
+            ->name('profil');
+
+        Route::put('/profil/informasi', [AdminProfileController::class, 'updateInfo'])
+            ->name('profil.informasi');
+
+        Route::put('/profil/password', [AdminProfileController::class, 'updatePassword'])
+            ->name('profil.password');    
+            
     });
 
     // Profil

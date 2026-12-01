@@ -1,0 +1,641 @@
+/* =========================================
+   PROFIL SUPER ADMIN
+========================================= */
+
+.ap-page-head {
+    min-height: 90px;
+    margin-bottom: 18px;
+    padding: 25px 24px;
+    border-radius: 18px;
+}
+
+.ap-page-head h1 {
+    font-size: 34px;
+}
+
+/* Kartu utama */
+
+.ap-card {
+    padding: 30px 32px;
+    border: 1px solid #edf0f5;
+    border-radius: 17px;
+    background: #fff;
+    box-shadow: 0 2px 6px rgba(20, 34, 56, 0.025);
+}
+
+.ap-contact-card {
+    margin: 0 0 30px;
+}
+
+.ap-security-card {
+    margin: 0 -10px;
+}
+
+/* Heading kartu */
+
+.ap-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-height: 58px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.ap-card-heading h2 {
+    color: #19283a;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.ap-heading-icon {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    flex: 0 0 40px;
+    place-items: center;
+    border-radius: 11px;
+}
+
+.ap-heading-icon.green {
+    background: #dcf8e4;
+    color: #075b35;
+}
+
+.ap-heading-icon.gold {
+    background: #ffedc9;
+    color: #8b6500;
+}
+
+.ap-heading-icon svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Alert */
+
+.ap-alert {
+    margin-top: 16px;
+    padding: 11px 14px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.ap-alert.success {
+    background: #e2f7e9;
+    color: #075b35;
+}
+
+.ap-alert.error {
+    background: #fde8e6;
+    color: #a3231d;
+}
+
+/* Form informasi akun */
+
+.ap-contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 20px;
+    row-gap: 26px;
+    padding: 22px 0 46px;
+}
+
+.ap-field {
+    min-width: 0;
+}
+
+.ap-field label {
+    display: block;
+    margin-bottom: 8px;
+    color: #243143;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ap-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.ap-label-row label {
+    margin-bottom: 0;
+}
+
+.ap-verified {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #075b35;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.ap-verified svg {
+    width: 13px;
+    height: 13px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Input */
+
+.ap-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    height: 46px;
+    padding: 0 13px;
+    border: 1px solid #e4e8ef;
+    border-radius: 11px;
+    background: #f7f8fc;
+    box-shadow: 0 1px 3px rgba(20, 34, 56, 0.04);
+    transition:
+        border-color 0.2s,
+        background 0.2s;
+}
+
+.ap-input-wrap:focus-within {
+    border-color: #8cae9a;
+    background: #fff;
+}
+
+.ap-input-wrap > svg {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+    fill: none;
+    stroke: #77827f;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.ap-input-wrap input {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #344052;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.ap-input-wrap input::placeholder {
+    color: #a5aab3;
+}
+
+.ap-input-wrap input[readonly] {
+    cursor: default;
+}
+
+.ap-input-wrap.readonly-blue {
+    background: #e8efff;
+}
+
+.ap-field-note {
+    display: block;
+    margin-top: 8px;
+    color: #858d91;
+    font-size: 11px;
+}
+
+.ap-error-text {
+    display: block;
+    margin-top: 6px;
+    color: #b42318;
+    font-size: 11px;
+}
+
+/* Footer kontak */
+
+.ap-contact-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    min-height: 58px;
+    padding-top: 12px;
+    border-top: 1px solid #edf0f5;
+}
+
+.ap-info-note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #6c746f;
+    font-size: 11px;
+}
+
+.ap-info-note svg {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
+    fill: none;
+    stroke: #8b6500;
+    stroke-width: 1.8;
+}
+
+/* Tombol utama */
+
+.ap-primary-button {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 11px;
+    background: #004b29;
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+        background 0.2s,
+        transform 0.2s;
+}
+
+.ap-primary-button:hover {
+    background: #0b633b;
+}
+
+.ap-primary-button:active {
+    transform: translateY(1px);
+}
+
+.ap-primary-button svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Tombol edit informasi akun */
+
+.ap-edit-info {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    padding: 5px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #075b35;
+    cursor: pointer;
+    transition:
+        background 0.2s,
+        color 0.2s;
+}
+
+.ap-edit-info:hover {
+    background: #e2f7e9;
+    color: #0b8b51;
+}
+
+.ap-edit-info svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* =========================================
+   POPUP EDIT PROFIL
+========================================= */
+
+.ap-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.ap-modal.active {
+    display: flex;
+}
+
+.ap-modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 25, 35, 0.45);
+    backdrop-filter: blur(3px);
+}
+
+.ap-modal-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 18px 55px rgba(0, 0, 0, 0.18);
+    animation: apModalEnter 0.2s ease-out;
+}
+
+@keyframes apModalEnter {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.ap-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 23px 25px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.ap-modal-header h2 {
+    color: #19283a;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.ap-modal-header p {
+    margin-top: 6px;
+    color: #7b858d;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.ap-modal-close {
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    flex: 0 0 30px;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    background: #f2f4f7;
+    color: #68737c;
+    font-size: 23px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.ap-modal-close:hover {
+    background: #e8edf0;
+    color: #172536;
+}
+
+.ap-modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+    padding: 23px 25px;
+}
+
+.ap-modal-body .ap-field {
+    width: 100%;
+}
+
+.ap-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 16px 25px 23px;
+    border-top: 1px solid #edf0f5;
+}
+
+.ap-modal-cancel {
+    min-height: 44px;
+    padding: 0 19px;
+    border: 1px solid #dfe4eb;
+    border-radius: 10px;
+    background: #fff;
+    color: #596575;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ap-modal-cancel:hover {
+    background: #f5f7fa;
+}
+
+/* =========================================
+   KEAMANAN DAN PASSWORD
+========================================= */
+
+.ap-security-card .ap-card-heading {
+    margin-bottom: 20px;
+}
+
+.ap-password-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    padding-bottom: 23px;
+}
+
+.password-wrap {
+    gap: 11px;
+}
+
+.password-wrap input {
+    flex: 1;
+}
+
+.ap-eye {
+    width: 23px;
+    height: 28px;
+    flex: 0 0 23px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #77827f;
+    cursor: pointer;
+}
+
+.ap-eye:hover {
+    color: #075b35;
+}
+
+.ap-eye svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Footer keamanan */
+
+.ap-security-footer {
+    min-height: 78px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 13px 16px;
+    border: 1px solid #e2eaf8;
+    border-radius: 12px;
+    background: #eef3ff;
+}
+
+.ap-security-info {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+}
+
+.ap-shield {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: #d5f5df;
+    color: #075b35;
+}
+
+.ap-shield svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.ap-security-info strong {
+    display: block;
+    margin-bottom: 3px;
+    color: #1c2938;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.ap-security-info p {
+    color: #69747b;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+    .ap-security-card {
+        margin: 0;
+    }
+
+    .ap-password-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 760px) {
+    .ap-page-head h1 {
+        font-size: 27px;
+    }
+
+    .ap-card {
+        padding: 22px 18px;
+    }
+
+    .ap-contact-grid,
+    .ap-password-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding-bottom: 24px;
+    }
+
+    .ap-contact-footer,
+    .ap-security-footer {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .ap-primary-button {
+        width: 100%;
+    }
+
+    .ap-security-info {
+        align-items: flex-start;
+    }
+
+    .ap-modal {
+        padding: 12px;
+    }
+
+    .ap-modal-header,
+    .ap-modal-body {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .ap-modal-footer {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+}
+
+@media (max-width: 420px) {
+    .ap-modal-footer {
+        flex-direction: column-reverse;
+    }
+
+    .ap-modal-footer button {
+        width: 100%;
+    }
+
+    .ap-label-row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

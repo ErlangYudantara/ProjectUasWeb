@@ -1,0 +1,471 @@
+/* =========================================
+   STATUS STAN - SUPER ADMIN
+========================================= */
+
+.ss-page-head {
+    margin-bottom: 12px;
+    min-height: 98px;
+    padding: 28px 24px;
+    border-radius: 18px;
+    background: #eef2ff;
+}
+
+.ss-page-head h1 {
+    font-size: 34px;
+    font-weight: 800;
+    color: #142238;
+}
+
+.ss-alert {
+    margin: 14px 6px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: #dff7e9;
+    color: #075b35;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Panel utama */
+
+.ss-card {
+    margin: 12px 6px 0;
+    overflow: hidden;
+    border: 1px solid #e3e9f4;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 2px 5px rgba(20, 34, 56, 0.03);
+}
+
+/* Filter dan search */
+
+.ss-toolbar {
+    min-height: 112px;
+    padding: 30px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.ss-tabs {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px;
+    border-radius: 13px;
+    background: #eef2ff;
+    white-space: nowrap;
+}
+
+.ss-tabs a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 34px;
+    padding: 8px 15px;
+    border-radius: 9px;
+    color: #414b57;
+    font-size: 12px;
+    font-weight: 700;
+    transition:
+        background 0.2s,
+        color 0.2s;
+}
+
+.ss-tabs a:hover {
+    background: #dfe8fa;
+}
+
+.ss-tabs a.active {
+    background: #00461f;
+    color: #fff;
+}
+
+.ss-tabs svg {
+    width: 13px;
+    height: 13px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+}
+
+.ss-dot {
+    width: 8px;
+    height: 8px;
+    flex: 0 0 8px;
+    border-radius: 50%;
+}
+
+.ss-dot.green {
+    background: #075b35;
+}
+
+.ss-dot.gray {
+    background: #858b87;
+}
+
+.ss-search {
+    width: 320px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 14px;
+    border: 1px solid #e4e8ef;
+    border-radius: 11px;
+    background: #fff;
+    box-shadow: 0 2px 5px rgba(20, 34, 56, 0.04);
+}
+
+.ss-search svg {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+    fill: none;
+    stroke: #7a858d;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+.ss-search input {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font-family: inherit;
+    font-size: 12px;
+    color: #142238;
+}
+
+.ss-search input::placeholder {
+    color: #89918e;
+}
+
+/* Tabel */
+
+.ss-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.ss-table {
+    width: 100%;
+    min-width: 800px;
+    border-collapse: collapse;
+}
+
+.ss-table thead {
+    background: #00461f;
+    color: #fff;
+}
+
+.ss-table th {
+    height: 64px;
+    padding: 0 18px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.045em;
+    white-space: nowrap;
+}
+
+.ss-table td {
+    height: 96px;
+    padding: 14px 18px;
+    border-bottom: 1px solid #e6ebf3;
+    vertical-align: middle;
+}
+
+.ss-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.ss-table tbody tr:hover {
+    background: #fbfcff;
+}
+
+.ss-no {
+    width: 74px;
+    text-align: center !important;
+    color: #747e78;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.ss-center {
+    text-align: center !important;
+}
+
+/* Nama stan */
+
+.ss-stan-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 190px;
+}
+
+.ss-stan-info strong {
+    max-width: 180px;
+    color: #142238;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+.ss-stan-icon {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #e8efff;
+    color: #075b35;
+}
+
+.ss-stan-icon svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Pemilik */
+
+.ss-owner-name {
+    display: block;
+    color: #182638;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.ss-owner-sub {
+    display: block;
+    margin-top: 3px;
+    color: #89918e;
+    font-size: 11px;
+}
+
+/* Jumlah menu */
+
+.ss-menu-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 98px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: #e8efff;
+    color: #142238;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.ss-menu-count svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: #075b35;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Status akun */
+
+.ss-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 54px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.ss-status.is-active {
+    background: #d3f5dc;
+    color: #08713c;
+}
+
+.ss-status.is-inactive {
+    background: #fde5e3;
+    color: #b42318;
+}
+
+/* Toggle */
+
+.ss-toggle-form {
+    display: flex;
+    justify-content: center;
+}
+
+.ss-toggle {
+    position: relative;
+    width: 45px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.ss-toggle.on {
+    background: #00542d;
+}
+
+.ss-toggle.off {
+    background: #dce8fa;
+}
+
+.ss-toggle span {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
+    transition: transform 0.2s ease;
+}
+
+.ss-toggle.on span {
+    transform: translateX(21px);
+}
+
+.ss-toggle:focus-visible {
+    outline: 3px solid #f6b81a;
+    outline-offset: 3px;
+}
+
+/* Data kosong */
+
+.ss-empty {
+    height: 180px !important;
+    text-align: center;
+    color: #7a858d;
+    font-size: 13px;
+}
+
+/* Footer dan pagination */
+
+.ss-footer {
+    min-height: 82px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 24px;
+    border-top: 1px solid #edf0f5;
+}
+
+.ss-footer p {
+    color: #515b54;
+    font-size: 12px;
+}
+
+.ss-footer p strong {
+    color: #142238;
+    font-weight: 800;
+}
+
+.ss-pagination {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.ss-pagination a,
+.ss-pagination span {
+    min-width: 34px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 10px;
+    border-radius: 8px;
+    color: #142238;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.ss-pagination a:hover {
+    background: #eef2ff;
+}
+
+.ss-pagination .current {
+    background: #00461f;
+    color: #fff;
+}
+
+.ss-pagination .disabled {
+    color: #b3bac4;
+    cursor: not-allowed;
+}
+
+.ss-pagination .dots {
+    min-width: 16px;
+    padding: 0;
+    color: #8a929b;
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+    .ss-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .ss-search {
+        width: 100%;
+    }
+}
+
+@media (max-width: 700px) {
+    .ss-page-head {
+        min-height: 76px;
+        padding: 22px;
+    }
+
+    .ss-page-head h1 {
+        font-size: 27px;
+    }
+
+    .ss-toolbar {
+        padding: 20px;
+    }
+
+    .ss-tabs {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    .ss-tabs a {
+        font-size: 11px;
+    }
+
+    .ss-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .ss-pagination {
+        flex-wrap: wrap;
+    }
+}
