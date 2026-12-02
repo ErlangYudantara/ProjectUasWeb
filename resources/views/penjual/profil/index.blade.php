@@ -19,6 +19,7 @@
 
 <div class="pf-head"><h1>Profil Toko</h1></div>
 
+
 {{-- Kartu ringkasan --}}
 <div class="pf-card">
     @if ($tenant->foto)

@@ -2,47 +2,64 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Menu;
+use App\Models\Tenant;
+use App\Models\User;
+use Illuminate\Support\Facades\DB;
+
 class LandingController extends Controller
 {
     public function index()
     {
-        // Data sementara (statis). Nanti ganti dengan Tenant::with('menus')->get()
-        $tenants = [
-            [
-                'no'       => '01',
-                'nama'     => 'Kedai Bu Sri',
-                'deskripsi'=> 'Ayam Geprek sambal bawang pedas nikmat, nasi hemat mahasiswa, dan aneka lauk rumahan bergizi.',
-                'jam'      => '07.30 - 16.30 WIB',
-                'harga'    => 12000,
-                'rating'   => '4.8',
-                'tag'      => 'Pondok Labu',
-                'tag_tipe' => 'hijau',
-                'foto'     => 'images/stan-1.jpg',
-            ],
-            [
-                'no'       => '02',
-                'nama'     => 'Dapur Nusantara',
-                'deskripsi'=> 'Soto ayam kaldu rempah kuning, soto Betawi gurih, serta aneka masakan tradisional nusantara.',
-                'jam'      => '08.00 - 17.00 WIB',
-                'harga'    => 15000,
-                'rating'   => '4.9',
-                'tag'      => 'Pondok Labu',
-                'tag_tipe' => 'hijau',
-                'foto'     => 'images/stan-2.jpg',
-            ],
-            [
-                'no'       => '03',
-                'nama'     => 'Kopi & Minuman Veteran',
-                'deskripsi'=> 'Kopi susu gula aren khas kampus, matcha oat, teh herbal segar, dan jus buah asli penyemangat kuliah.',
-                'jam'      => '07.30 - 18.00 WIB',
-                'harga'    => 8000,
-                'rating'   => '4.9',
-                'tag'      => 'Diskon Tumbler',
-                'tag_tipe' => 'emas',
-                'foto'     => 'images/stan-3.jpg',
-            ],
-        ];
+        $stanAktif = Tenant::where('status', 'aktif')->disetujui();
 
-        return view('landing.index', compact('tenants'));
+        $menuAktif = fn () => Menu::with(['tenant', 'category'])
+            ->whereHas('tenant', fn ($t) => $t->where('status', 'aktif')->disetujui())
+            ->where('status', 'tersedia');
+
+        // Total porsi terjual per menu (hanya pembayaran berhasil)
+        $terjual = DB::table('order_details as od')
+            ->join('payments as p', 'p.order_id', '=', 'od.order_id')
+            ->where('p.status_pembayaran', 'berhasil')
+            ->groupBy('od.menu_id')
+            ->selectRaw('od.menu_id as menu_id, SUM(od.jumlah) as total')
+            ->orderByDesc('total')
+            ->pluck('total', 'menu_id');
+
+        $menus = collect();
+
+        if ($terjual->isNotEmpty()) {
+            $urut = $terjual->keys()->all();
+
+            $menus = $menuAktif()
+                ->whereIn('id', $urut)
+                ->get()
+                ->sortByDesc(fn ($m) => $terjual[$m->id] ?? 0)
+                ->take(3)
+                ->values();
+        }
+
+        // Cadangan bila penjualan belum ada / kurang dari 3 menu
+        if ($menus->count() < 3) {
+            $tambahan = $menuAktif()
+                ->whereNotIn('id', $menus->pluck('id'))
+                ->orderByDesc('jumlah_ulasan')
+                ->orderBy('id')
+                ->take(3 - $menus->count())
+                ->get();
+
+            $menus = $menus->concat($tambahan)->values();
+        }
+
+        $jumlahMenu = $menuAktif()->count();
+        $jumlahPengguna = User::whereIn('role', ['pembeli', 'mahasiswa', 'dosen'])->count();
+        $jamBuka = (clone $stanAktif)->min('jam_buka');
+
+        return view('landing.index', [
+            'menus'          => $menus,
+            'jumlahMenu'     => $jumlahMenu,
+            'jumlahPengguna' => $jumlahPengguna,
+            'jamBuka'        => $jamBuka ? substr($jamBuka, 0, 5) : '07:30',
+        ]);
     }
 }
