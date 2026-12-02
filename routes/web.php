@@ -101,6 +101,9 @@ Route::middleware('auth')->group(function () {
 
         Route::delete('/penjual/menu/{id}', [\App\Http\Controllers\Penjual\MenuController::class, 'destroy'])
             ->name('penjual.menu.destroy');
+
+        Route::get('/penjual/notifikasi', [\App\Http\Controllers\Penjual\NotifikasiController::class, 'index'])
+            ->name('penjual.notifikasi');
         
         // Penjual: Laporan Penjualan
         Route::get('/penjual/laporan', [LaporanController::class, 'index'])

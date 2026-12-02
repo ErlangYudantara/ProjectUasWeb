@@ -19,10 +19,6 @@
 
 <div class="pf-head"><h1>Profil Toko</h1></div>
 
-@if (session('success'))
-    <div class="pf-alert ok">{{ session('success') }}</div>
-@endif
-
 {{-- Kartu ringkasan --}}
 <div class="pf-card">
     @if ($tenant->foto)
@@ -153,7 +149,7 @@
                             <svg id="fotoEmpty" class="pf-ico" style="width:28px;height:28px" viewBox="0 0 24 24" {{ $tenant->foto ? 'hidden' : '' }}><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>
                         </div>
                         <div class="pf-photo-info">
-                            <strong id="fotoName">{{ $tenant->foto ? basename($tenant->foto) : 'Belum ada foto' }}</strong>
+                            <strong id="fotoName">{{ $tenant->foto ? 'Foto kantin saat ini' : 'Belum ada foto' }}</strong>
                             <small>Format JPG/PNG, maks. 2 MB. Disarankan rasio 4:3.</small>
                             <div class="pf-photo-btns">
                                 <button type="button" class="pf-chip" id="fotoPick">Ganti Foto / Unggah Ulang</button>
@@ -270,7 +266,7 @@
             fotoPreview.src = URL.createObjectURL(file);
             fotoPreview.hidden = false;
             fotoEmpty.hidden = true;
-            fotoName.textContent = file.name + ' (' + (file.size / 1048576).toFixed(1) + ' MB)';
+           fotoName.textContent = 'Foto baru dipilih (' + (file.size / 1048576).toFixed(1) + ' MB)';
             hapusFoto.value = '0';
         });
 

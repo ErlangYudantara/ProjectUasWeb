@@ -1,0 +1,45 @@
+/* Toast + popup konfirmasi (dipakai bersama) */
+/* Toast */
+.ad-toasts{position:fixed;top:90px;right:20px;z-index:1000;display:flex;flex-direction:column;gap:10px}
+.ad-toast{display:flex;align-items:center;gap:14px;min-width:300px;max-width:380px;padding:16px 18px;border-radius:14px;background:#fff;border-left:6px solid #0b6b3a;box-shadow:0 12px 30px rgba(20,36,59,.18);animation:ad-in .25s ease;transition:opacity .25s,transform .25s}
+.ad-toast.out{opacity:0;transform:translateX(20px)}
+.ad-toast-ic{display:grid;place-items:center;color:#0b6b3a}
+.ad-toast.error{border-left-color:#c0201c}.ad-toast.error .ad-toast-ic{color:#c0201c}
+.ad-toast.info{border-left-color:#d99a00}.ad-toast.info .ad-toast-ic{color:#d99a00}
+.ad-toast-tx{flex:1;font-size:15px;font-weight:600;color:#14243a}
+.ad-toast-x{border:0;background:none;font-size:22px;line-height:1;color:#14243a;cursor:pointer}
+@keyframes ad-in{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+
+/* Popup konfirmasi */
+.ad-modal{position:fixed;inset:0;z-index:999;display:grid;place-items:center;padding:20px;background:rgba(20,36,59,.45);backdrop-filter:blur(2px)}
+.ad-modal[hidden]{display:none}
+.ad-modal-box{width:100%;max-width:440px;padding:32px 28px 26px;border-radius:20px;background:#fff;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.25);animation:ad-pop .2s ease}
+.ad-modal-icon{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 16px;border-radius:50%}
+.ad-modal-icon.danger{background:#fde2e0;color:#c0201c}
+.ad-modal-icon.success{background:#dcf3e5;color:#0b6b3a}
+.ad-modal-icon.warn{background:#fff3d6;color:#8a5a00}
+.ad-modal-box h3{margin:0;font-size:22px;font-weight:800;color:#14243a}
+.ad-modal-box p{margin:10px 0 0;font-size:14px;line-height:1.6;color:#6b7686}
+.ad-modal-actions{display:flex;gap:12px;margin-top:24px}
+.ad-m-btn{flex:1;height:46px;border:0;border-radius:10px;font:inherit;font-size:14px;font-weight:700;color:#fff;cursor:pointer;background:#0b6b3a}
+.ad-m-btn.danger{background:#c0201c}.ad-m-btn.danger:hover{background:#a01a17}
+.ad-m-btn.success:hover{background:#085a30}
+.ad-m-btn.ghost{background:#fff;color:#14243a;border:1px solid #d7dfee}
+.ad-m-btn.ghost:hover{background:#f5f8ff}
+@keyframes ad-pop{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:none}}
+@media (max-width:480px){.ad-toast{min-width:0}.ad-toasts{left:12px;right:12px}}
+.ad-m-btn.warn{background:#0b6b3a}.ad-m-btn.warn:hover{background:#a87300}
+
+/* Lonceng penjual */
+.pj-bell-wrap{position:relative}
+.bell-dot[hidden]{display:none!important}
+.pj-notif-panel{position:absolute;top:calc(100% + 10px);right:-8px;z-index:900;width:min(300px,calc(100vw - 24px));border-radius:14px;background:#fff;box-shadow:0 14px 34px rgba(20,36,59,.2);overflow:hidden;text-align:left}
+.pj-notif-panel[hidden]{display:none}
+.pj-notif-head{padding:12px 16px;font-size:14px;font-weight:800;color:#14243a;border-bottom:1px solid #eef2fa}
+.pj-notif-item{display:flex;flex-direction:column;gap:2px;padding:11px 16px;border-bottom:1px solid #eef2fa;text-decoration:none;color:#14243a;font-size:13px}
+.pj-notif-item:hover{background:#f5f8ff}
+.pj-notif-item b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pj-notif-item span{color:#6b7686;font-size:12.5px}
+.pj-notif-item small{color:#9aa5b5;font-size:11px}
+.pj-notif-empty{padding:22px 16px;text-align:center;font-size:13px;color:#6b7686}
+.pj-notif-more{display:block;padding:12px;text-align:center;font-size:13px;font-weight:700;color:#0b6b3a;text-decoration:none}

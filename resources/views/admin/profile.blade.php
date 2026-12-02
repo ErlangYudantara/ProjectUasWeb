@@ -41,12 +41,6 @@
         </button>
     </div>
 
-    @if (session('contact_success'))
-        <div class="ap-alert success">
-            {{ session('contact_success') }}
-        </div>
-    @endif
-
     {{-- TAMPILAN INFORMASI AKUN --}}
     <div class="ap-contact-grid">
 
@@ -62,12 +56,9 @@
                 
                 <input
                     type="text"
-                    id="edit-username"
-                    name="username"
-                    value="{{ old('username', $user->username) }}"
-                    placeholder="Masukkan username administrator"
-                    maxlength="50"
-                    required
+                    id="ap-name"
+                    value="{{ $user->nama }}"
+                    readonly
                 >
             </div>
         </div>
@@ -341,12 +332,6 @@
         <h2>Keamanan &amp; Ganti Kata Sandi</h2>
     </div>
 
-    @if (session('password_success'))
-        <div class="ap-alert success">
-            {{ session('password_success') }}
-        </div>
-    @endif
-
     @if ($errors->getBag('password')->any())
         <div class="ap-alert error">
             @foreach ($errors->getBag('password')->all() as $error)
@@ -493,5 +478,13 @@
 @endsection
 
 @push('scripts')
+<script>
+    @if (session('contact_success'))
+        adToast(@json(session('contact_success')));
+    @endif
+    @if (session('password_success'))
+        adToast(@json(session('password_success')));
+    @endif
+</script>
     <script src="{{ asset('js/admin-profile.js') }}" defer></script>
 @endpush
