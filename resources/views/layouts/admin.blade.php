@@ -25,13 +25,17 @@
         <a href="{{ route('admin.profil') }}"class="{{ request()->routeIs('admin.profil*') ? 'on' : '' }}">Profil Super Admin</a>    
     </nav>
 
-    <form method="POST" action="{{ route('logout') }}" class="ad-logout">
-        @csrf
-        <button type="submit">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
-            Keluar
-        </button>
-    </form>
+    <form method="POST" action="{{ route('logout') }}" class="ad-logout"
+      data-confirm-judul="Keluar dari Akun?"
+      data-confirm-teks="Kamu akan keluar dari akun Super Admin. Untuk masuk lagi, kamu perlu login ulang."
+      data-confirm-ok="Ya, Keluar"
+      data-confirm-tipe="warn">
+    @csrf
+    <button type="submit">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+        Keluar
+    </button>
+</form>
 </aside>
 
 <div class="ad-right">

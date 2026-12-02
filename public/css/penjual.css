@@ -86,3 +86,11 @@
     .pj-topbar{padding:0 16px}
 }
 @media (max-width:560px){.pj-card{grid-template-columns:1fr;padding:20px}.pj-queue{width:100%}.pj-title{padding:20px}.pj-title h1{font-size:26px}}
+/* Teks panjang tidak boleh melebarkan popup */
+#fotoName {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+:has(> #fotoName) { min-width: 0; flex: 1; }

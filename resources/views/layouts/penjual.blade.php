@@ -9,6 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/kantin.css') }}">
     <link rel="stylesheet" href="{{ asset('css/penjual.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/popup.css') }}">
     @stack('styles')
 </head>
 <body class="pj-body">
@@ -33,7 +34,7 @@
             </a>
 
             <a href="{{ route('penjual.laporan.index') }}"
-            class="{{ request()->routeIs('penjual.laporan.*') ? 'active' : '' }}">
+            class="{{ request()->routeIs('penjual.laporan.*') ? 'on' : '' }}">
                 Laporan Penjualan
             </a>
 
@@ -44,7 +45,11 @@
 
         </nav>
         @if (Route::has('logout'))
-            <form method="POST" action="{{ route('logout') }}" class="pj-logout">
+            <form method="POST" action="{{ route('logout') }}" class="pj-logout"
+                  data-confirm-judul="Keluar dari Akun?"
+                  data-confirm-teks="Kamu akan keluar dari akun mitra. Untuk masuk lagi, kamu perlu login ulang."
+                  data-confirm-ok="Ya, Keluar"
+                  data-confirm-tipe="warn">
                 @csrf
                 <button type="submit"><x-icon name="log-out" :size="15" /> Keluar</button>
             </form>
@@ -53,10 +58,12 @@
 
     <div class="pj-main">
         <header class="pj-topbar">
-            <button type="button" class="bell" aria-label="Notifikasi">
-                <x-icon name="bell" :size="18" />
-                @if ($adaNotif ?? false)<span class="bell-dot"></span>@endif
-            </button>
+            <div class="pj-bell-wrap">
+                <button type="button" class="bell" id="pjBell" aria-label="Notifikasi">
+                    <x-icon name="bell" :size="18" />
+                    <span class="bell-dot" id="pjDot" hidden></span>
+                </button>
+            </div>
             <div class="pj-user">
                 <span><strong>{{ $tenant->nama_stan ?? auth()->user()->nama }}</strong><small>Pengelola Stan</small></span>
                 <span class="pj-avatar"><x-icon name="user" :size="18" /></span>
@@ -69,6 +76,8 @@
     </div>
 </div>
 
+@include('layouts._popup')
+@include('layouts._penjual-bell')
 @stack('scripts')
 </body>
 </html>
