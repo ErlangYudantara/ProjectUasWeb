@@ -15,8 +15,14 @@ class StanController extends Controller
         $tenants = Tenant::where('status', 'aktif')
             ->disetujui()
             ->withCount('menus')
-            ->withAvg('menus', 'rating')
-            ->when($q !== '', fn ($query) => $query->where('nama_stan', 'like', '%' . addcslashes($q, '%_\\') . '%'))
+            ->when(
+                $q !== '',
+                fn ($query) => $query->where(
+                    'nama_stan',
+                    'like',
+                    '%' . addcslashes($q, '%_\\') . '%'
+                )
+            )
             ->orderBy('id')
             ->get();
 

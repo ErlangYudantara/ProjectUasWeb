@@ -1,61 +1,81 @@
-/* Halaman Pembayaran QRIS - prefix qp- */
-.qp {
-    --green: #14532d;
-    --green-2: #166534;
-    --blue-bg: #e8effc;
-    --line: #e5eaf2;
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 18px 24px 60px;
-    color: #1e293b;
+/* =========================================
+   PEMBAYARAN QRIS - KANTIN UPNVJ
+   Prefix qp-
+========================================= */
+
+.qp-page {
+    width: min(1180px, calc(100% - 40px));
+    margin: 18px auto 70px;
+    color: #17212f;
 }
 
-.qp-topbar {
+.qp-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(360px, 0.95fr);
+    gap: 30px;
+    align-items: center;
+}
+
+.qp-card {
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.09);
+    border: 1px solid #edf0f5;
+}
+
+/* PANEL QRIS KIRI */
+
+.qp-left {
+    padding: 24px;
+}
+
+.qp-heading {
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    align-items: center;
-    margin-bottom: 22px;
+    margin-bottom: 38px;
     gap: 12px;
-    flex-wrap: wrap;
 }
 
-.qp-back {
-    background: #eaf3ee;
-    color: var(--green);
-    font-weight: 600;
-    font-size: 14px;
-    padding: 10px 18px;
-    border-radius: 10px;
-    text-decoration: none;
-}
-
-.qp-secure {
-    display: inline-flex;
+.qp-heading h2 {
+    display: flex;
     align-items: center;
-    gap: 8px;
-    background: var(--blue-bg);
-    color: #334155;
-    font-size: 10px;
+    gap: 10px;
+    margin: 0;
+    color: #145c37;
+    font-size: 22px;
     font-weight: 700;
-    letter-spacing: 0.4px;
-    padding: 6px 14px;
-    border-radius: 20px;
 }
 
-.qp-secure i {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--green-2);
+.qp-heading h2 svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+}
+
+.qp-method {
+    padding: 5px 10px;
+    background: #edf2ff;
+    border-radius: 5px;
+    color: #145c37;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.qp-method i {
+    color: #c64c4c;
+    font-style: normal;
 }
 
 .qp-alert {
-    padding: 13px 16px;
-    border-radius: 10px;
-    background: #eaf7ef;
-    color: #17683f;
-    margin-bottom: 18px;
-    font-size: 14px;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    background: #e8f8ed;
+    color: #166534;
+    font-size: 13px;
 }
 
 .qp-alert.error {
@@ -63,329 +83,504 @@
     color: #a52c2c;
 }
 
-.qp-grid {
-    display: grid;
-    grid-template-columns: 1fr 460px;
-    gap: 32px;
-    align-items: start;
-}
-
-.qp-card {
-    background: #fff;
-    border-radius: 20px;
-    padding: 24px;
-    margin-bottom: 24px;
-    box-shadow: 0 2px 14px rgba(15, 23, 42, 0.06);
-}
-
-.qp-card-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
-    gap: 10px;
-}
-
-.qp-card-head h2 {
-    margin: 0;
-    font-size: 21px;
-    font-weight: 700;
-    color: var(--green);
-}
-
-.qp-muted {
-    font-size: 12px;
-    color: #64748b;
-}
-
-.qp-pill {
-    font-size: 10px;
-    font-weight: 700;
-    padding: 5px 12px;
-    border-radius: 20px;
-    white-space: nowrap;
-}
-
-.qp-pill.green { background: #d7f5dd; color: #166534; }
-.qp-pill.orange { background: #fde8b8; color: #92580a; }
-.qp-pill.blue { background: var(--blue-bg); color: #1e3a8a; }
-
-/* Informasi pemesanan */
-.qp-info-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-}
-
-.qp-info-grid.single { grid-template-columns: 1fr; }
-
-.qp-box {
-    background: #eef2f7;
-    border-radius: 14px;
-    padding: 16px;
-}
-
-.qp-box.blue { background: var(--blue-bg); }
-
-.qp-box small {
-    display: block;
-    font-size: 10px;
-    font-weight: 700;
-    color: #475569;
-    letter-spacing: 0.4px;
-    margin-bottom: 8px;
-}
-
-.qp-box strong { display: block; font-size: 18px; color: var(--green); }
-.qp-box span { font-size: 12px; color: #64748b; }
-
-.qp-toggle { display: flex; gap: 8px; }
-
-.qp-toggle span {
-    flex: 1;
-    text-align: center;
-    padding: 10px 8px;
-    border-radius: 8px;
-    background: #fff;
-    color: #334155;
-    font-size: 12px;
-    font-weight: 600;
-}
-
-.qp-toggle span.on { background: var(--green); color: #fff; }
-
-/* Rincian menu */
-.qp-stan {
-    background: var(--blue-bg);
-    border-radius: 16px;
-    padding: 16px;
-    margin-bottom: 18px;
-}
-
-.qp-stan-head {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 14px;
-}
-
-.qp-stan-head > div { flex: 1; }
-.qp-stan-head h3 { margin: 0; font-size: 18px; color: var(--green); }
-.qp-stan-head small { font-size: 12px; color: #64748b; }
-
-.qp-num {
-    width: 28px;
-    height: 28px;
-    border-radius: 8px;
-    background: var(--green);
-    color: #fff;
-    font-size: 11px;
-    font-weight: 700;
-    display: grid;
-    place-items: center;
-}
-
-.qp-item {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    background: #fff;
-    border-radius: 12px;
-    padding: 12px;
-    margin-top: 10px;
-}
-
-.qp-item img,
-.qp-noimg {
-    width: 56px;
-    height: 56px;
-    border-radius: 8px;
-    object-fit: cover;
-    background: #e2e8f0;
-    flex-shrink: 0;
-}
-
-.qp-item-info { flex: 1; min-width: 0; }
-.qp-item-info strong { display: block; font-size: 15px; }
-.qp-item-info small { font-size: 12px; color: #64748b; }
-
-.qp-item-price { text-align: right; }
-.qp-item-price small { display: block; font-size: 11px; color: #64748b; }
-.qp-item-price strong { font-size: 18px; color: var(--green); }
-
-/* Ringkasan biaya */
-.qp-sum {
-    background: var(--blue-bg);
-    border-radius: 16px;
-    padding: 20px;
-    margin-top: 8px;
-}
-
-.qp-sum-row {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 14px;
-    font-size: 14px;
-    color: #475569;
-}
-
-.qp-sum-row s { color: #94a3b8; margin-right: 6px; }
-
-.qp-free {
-    background: #d7f5dd;
-    color: #166534;
-    font-size: 11px;
-    padding: 3px 8px;
-    border-radius: 6px;
-}
-
-.qp-sum-total {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-top: 1px solid #c9d5ea;
-    padding-top: 16px;
-    margin-top: 6px;
-}
-
-.qp-sum-total strong { font-size: 18px; color: var(--green); }
-.qp-sum-total small { display: block; font-size: 10px; font-weight: 600; color: #475569; margin-top: 3px; }
-.qp-total-amount { font-size: 28px !important; }
-
-/* Kartu pembayaran */
-.qp-right { position: sticky; top: 16px; }
-
-.qp-pay { padding: 18px; }
-
-.qp-pay-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: linear-gradient(90deg, #eef4ff, #e6f8ec);
-    border-radius: 12px;
-    padding: 10px 14px;
-}
-
-.qp-pay-head strong { display: block; font-size: 14px; }
-.qp-pay-head small { font-size: 11px; color: #64748b; }
-
-.qp-merchant {
-    display: flex;
-    justify-content: space-between;
-    background: var(--blue-bg);
-    border-radius: 8px;
-    padding: 8px 12px;
-    margin: 10px 0;
-    font-size: 11px;
-    color: #475569;
-    gap: 8px;
-}
-
-.qp-merchant b { color: #0f172a; font-weight: 600; text-align: right; }
+/* TIMER */
 
 .qp-timer {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    background: #fdecec;
-    color: #b91c1c;
-    border-radius: 12px;
-    padding: 14px 16px;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    margin-bottom: 20px;
+    background: #fff0dc;
+    border-radius: 9px;
+    color: #4b391c;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 700;
 }
 
-.qp-timer strong { font-size: 26px; letter-spacing: 1px; }
+.qp-timer span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
 
-.qp-qr {
-    width: 280px;
-    max-width: 100%;
-    margin: 18px auto 14px;
+.qp-timer svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: #99701b;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.qp-timer strong {
+    padding: 5px 11px;
+    border-radius: 5px;
     background: #fff;
-    border-radius: 18px;
-    padding: 28px 28px 14px;
-    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.12);
+    color: #805b13;
+    font-size: 17px;
+    white-space: nowrap;
+}
+
+/* MERCHANT */
+
+.qp-merchant {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 13px;
+    margin-bottom: 20px;
+    border-radius: 9px;
+    background: #eef2ff;
     text-align: center;
 }
 
-.qp-qr svg { width: 100%; height: auto; display: block; }
-.qp-qr small { display: block; margin-top: 12px; font-size: 10px; font-weight: 600; color: #334155; }
+.qp-merchant small {
+    color: #80651b;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.qp-merchant strong {
+    margin: 3px 0;
+    color: #17212f;
+    font-size: 17px;
+}
+
+.qp-merchant span {
+    color: #64748b;
+    font-size: 12px;
+}
+
+/* QR CODE */
+
+.qp-qr-wrap {
+    display: flex;
+    justify-content: center;
+    padding: 0 0 6px;
+}
+
+.qp-qr-frame {
+    position: relative;
+    width: 296px;
+    max-width: 100%;
+    padding: 22px 25px 13px;
+    background: #fff;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.12);
+    text-align: center;
+}
+
+.qp-qr {
+    position: relative;
+    width: 100%;
+    max-width: 240px;
+    margin: auto;
+}
+
+.qp-qr svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.qp-logo-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    width: 39px;
+    height: 39px;
+    place-items: center;
+    transform: translate(-50%, -50%);
+    border: 3px solid #fff;
+    border-radius: 9px;
+    background: #e9f4ec;
+    color: #145c37;
+    font-size: 11px;
+    font-weight: 900;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.15);
+}
+
+.qp-qr-frame > small {
+    display: block;
+    margin-top: 14px;
+    color: #475569;
+    font-size: 11px;
+}
+
+.qp-qr-frame > small b {
+    color: #17212f;
+    font-family: monospace;
+}
+
+.qp-qr-frame .corner {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border-color: #145c37;
+    border-style: solid;
+}
+
+.qp-qr-frame .tl {
+    top: 0;
+    left: 0;
+    border-width: 2px 0 0 2px;
+}
+
+.qp-qr-frame .tr {
+    top: 0;
+    right: 0;
+    border-width: 2px 2px 0 0;
+}
+
+.qp-qr-frame .bl {
+    bottom: 0;
+    left: 0;
+    border-width: 0 0 2px 2px;
+}
+
+.qp-qr-frame .br {
+    right: 0;
+    bottom: 0;
+    border-width: 0 2px 2px 0;
+}
+
+/* BUTTON QR */
+
+.qp-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.qp-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 46px;
+    padding: 10px;
+    border: 0;
+    border-radius: 9px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.2s ease;
+}
+
+.qp-btn.soft {
+    background: #edf2ff;
+    color: #145c37;
+}
+
+.qp-btn.soft:hover {
+    background: #dfe8fb;
+}
+
+.qp-btn span {
+    font-size: 17px;
+}
+
+/* METODE PEMBAYARAN */
+
+.qp-wallet-title {
+    padding-top: 17px;
+    margin-top: 18px;
+    border-top: 1px solid #edf0f5;
+    color: #475569;
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+}
 
 .qp-wallets {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 6px;
-    margin-bottom: 18px;
+    gap: 7px;
+    margin-top: 10px;
 }
 
 .qp-wallets span {
-    background: var(--blue-bg);
-    font-size: 11px;
-    font-weight: 600;
-    padding: 5px 10px;
+    padding: 5px 9px;
     border-radius: 4px;
+    background: #edf2ff;
+    color: #334155;
+    font-size: 10px;
+    font-weight: 600;
 }
-
-.qp-btn {
-    display: block;
-    width: 100%;
-    border: 0;
-    border-radius: 12px;
-    padding: 16px;
-    font-size: 17px;
-    font-weight: 700;
-    cursor: pointer;
-    margin-bottom: 10px;
-}
-
-.qp-btn.primary { background: var(--green); color: #fff; }
-.qp-btn.primary:hover { background: #0f4023; }
-.qp-btn.soft { background: var(--blue-bg); color: var(--green); font-size: 14px; padding: 12px; }
-.qp-btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
 .qp-demo-note {
+    margin: 12px 0 0;
+    color: #92701e;
+    font-size: 10px;
+    line-height: 1.5;
     text-align: center;
-    font-size: 11px;
-    color: #99701b;
-    background: #fff8e8;
-    border-radius: 8px;
-    padding: 8px;
-    margin: 4px 0 0;
 }
 
-/* Langkah pembayaran */
-.qp-steps { padding: 18px; }
-.qp-steps h4 { margin: 0 0 14px; font-size: 14px; }
+/* PANEL RINGKASAN KANAN */
 
-.qp-steps div {
+.qp-summary {
+    padding: 24px;
+}
+
+.qp-summary-head {
     display: flex;
+    align-items: center;
+    justify-content: space-between;
     gap: 10px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.qp-summary-head small {
+    color: #8b742b;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+}
+
+.qp-summary-head h2 {
+    margin: 4px 0 0;
+    color: #17212f;
+    font-size: 21px;
+    overflow-wrap: anywhere;
+}
+
+.qp-badge {
+    padding: 6px 9px;
+    border-radius: 5px;
+    background: #b7f1dc;
+    color: #075d40;
+    font-size: 9px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* TOTAL TAGIHAN */
+
+.qp-total-box {
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+    margin-top: 16px;
+    border-radius: 9px;
+    background: #eef2ff;
+}
+
+.qp-total-box > span {
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.qp-total-box > strong {
+    margin: 2px 0;
+    color: #145c37;
+    font-size: clamp(27px, 3vw, 39px);
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.qp-total-box > small {
+    color: #826b27;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+/* RINCIAN MENU */
+
+.qp-detail {
+    margin-top: 24px;
+}
+
+.qp-detail h3 {
+    margin: 0 0 14px;
+    color: #263344;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.qp-menu-row {
+    display: flex;
+    justify-content: space-between;
     align-items: flex-start;
-    margin-bottom: 12px;
+    gap: 12px;
+    margin-bottom: 15px;
 }
 
-.qp-steps span {
-    min-width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    background: var(--blue-bg);
-    color: #334155;
+.qp-menu-row > div {
+    min-width: 0;
+}
+
+.qp-menu-row strong {
+    display: block;
+    color: #17212f;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.qp-menu-row > strong {
+    flex-shrink: 0;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.qp-menu-row small {
+    display: block;
+    margin-top: 2px;
+    color: #64748b;
     font-size: 11px;
-    font-weight: 700;
-    display: grid;
-    place-items: center;
+    line-height: 1.4;
 }
 
-.qp-steps p { margin: 0; font-size: 13px; line-height: 1.5; color: #334155; }
+/* DISKON DAN BIAYA */
 
-@media (max-width: 980px) {
-    .qp-grid { grid-template-columns: 1fr; }
-    .qp-right { position: static; }
+.qp-summary-foot {
+    padding-top: 5px;
+}
+
+.qp-summary-foot > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+    color: #475569;
+    font-size: 11px;
+}
+
+.qp-summary-foot strong {
+    color: #145c37;
+    white-space: nowrap;
+}
+
+.qp-summary-foot .free {
+    color: #145c37;
+}
+
+/* TOMBOL STATUS */
+
+.qp-status-btn {
+    display: flex;
+    width: 100%;
+    min-height: 55px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 22px;
+    padding: 14px 18px;
+    border: 0;
+    border-radius: 11px;
+    background: #116037;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.12);
+    color: #fff;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.qp-status-btn:hover {
+    background: #0d4b2b;
+}
+
+.qp-status-btn span {
+    font-size: 20px;
+}
+
+.qp-status-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.qp-summary form {
+    margin: 0;
+}
+
+.qp-summary form .qp-status-btn {
+    font-family: inherit;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .qp-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        align-items: start;
+    }
+
+    .qp-summary {
+        width: 100%;
+    }
 }
 
 @media (max-width: 560px) {
-    .qp { padding: 14px 12px 40px; }
-    .qp-info-grid { grid-template-columns: 1fr; }
-    .qp-card { padding: 16px; }
+    .qp-page {
+        width: calc(100% - 24px);
+        margin: 12px auto 40px;
+    }
+
+    .qp-left,
+    .qp-summary {
+        padding: 17px;
+    }
+
+    .qp-heading {
+        margin-bottom: 22px;
+    }
+
+    .qp-heading h2 {
+        font-size: 18px;
+    }
+
+    .qp-timer {
+        font-size: 11px;
+        padding: 10px;
+    }
+
+    .qp-timer strong {
+        font-size: 15px;
+    }
+
+    .qp-merchant strong {
+        font-size: 15px;
+    }
+
+    .qp-qr-frame {
+        width: 270px;
+        padding: 20px 20px 12px;
+    }
+
+    .qp-actions {
+        gap: 8px;
+    }
+
+    .qp-btn {
+        font-size: 11px;
+    }
+
+    .qp-summary-head h2 {
+        font-size: 17px;
+    }
+
+    .qp-badge {
+        font-size: 8px;
+    }
+
+    .qp-total-box > strong {
+        font-size: 30px;
+    }
+
+    .qp-menu-row strong {
+        font-size: 12px;
+    }
 }

@@ -8,56 +8,12 @@
 
 @section('content')
 
-@section('topnav')
-    @include('layouts._topnav')
-@endsection
-
-{{-- STEPPER --}}
-<ol class="k-steps" aria-label="Langkah pemesanan">
-    <li class="done">
-        <span class="k-step-dot">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20 6 9 17l-5-5"/>
-            </svg>
-        </span>
-        <span>
-            <small>Langkah 01</small>
-            <strong>Pilih Menu</strong>
-        </span>
-    </li>
-
-    <li class="line done"></li>
-
-    <li class="on">
-        <span class="k-step-dot">2</span>
-        <span>
-            <small>Langkah 02</small>
-            <strong>Keranjang Pesanan</strong>
-        </span>
-    </li>
-
-    <li class="line"></li>
-
-    <li>
-        <span class="k-step-dot">3</span>
-        <span>
-            <small>Langkah 03</small>
-            <strong>Pembayaran QRIS</strong>
-        </span>
-    </li>
-</ol>
-
+{{-- TOMBOL KEMBALI --}}
 <div class="k-top">
     <a href="{{ route('menu.index') }}" class="k-back">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M19 12H5M12 19l-7-7 7-7"/>
-        </svg>
+        <x-icon name="arrow-left" :size="17" />
         Tambah Menu Lainnya
     </a>
-
-    <span class="k-badge-campus">
-        Kantin Sehat Bina Graha Bela Negara UPNVJ
-    </span>
 </div>
 
 {{-- LAYOUT KERANJANG --}}
@@ -70,27 +26,36 @@
     data-checkout-url="{{ route('checkout.store') }}"
 >
 
+    {{-- KOLOM KIRI --}}
     <div class="k-main">
 
-        {{-- OPSI PENYAJIAN --}}
-        <section class="k-card k-opsi">
-            <div>
-                <h2>Opsi Penyajian Pesanan</h2>
-                <p>
-                    Pilih apakah kamu ingin makan langsung di food court UPNVJ
-                    atau bawa pulang.
-                </p>
-            </div>
+        {{-- METODE PENGAMBILAN --}}
+        <section class="k-opsi">
 
-            <div class="k-toggle" role="group" aria-label="Opsi penyajian">
+            <h2>Metode Pengambilan</h2>
+
+            <div class="k-toggle" role="group" aria-label="Metode pengambilan">
+
                 <button type="button" class="on" data-opsi="makan">
-                    Makan di Tempat
+                    <span class="k-option-icon">
+                        <x-icon name="utensils" :size="21" />
+                    </span>
+
+                    <span>Makan di Tempat</span>
+
+                    <x-icon name="check" :size="18" class="k-option-check" />
                 </button>
 
                 <button type="button" data-opsi="bungkus">
-                    Bungkus (Take Away)
+                    <span class="k-option-icon">
+                        <x-icon name="shopping-bag" :size="21" />
+                    </span>
+
+                    <span>Bungkus (Take Away)</span>
                 </button>
+
             </div>
+
         </section>
 
         {{-- DAFTAR MENU PER STAN --}}
@@ -102,65 +67,107 @@
 
     </div>
 
-    {{-- RINGKASAN BIAYA --}}
-    <aside class="k-summary k-card">
+    {{-- KOLOM KANAN --}}
+    <aside class="k-side">
 
-        <div class="k-sum-head">
-            <h2>Ringkasan Biaya</h2>
-            <span class="k-count" id="kCount">0 Item</span>
-        </div>
+        {{-- RINGKASAN BIAYA --}}
+        <section class="k-summary k-card">
 
-        <dl class="k-rows">
+            <div class="k-sum-head">
+                <h2>
+                    <x-icon name="clipboard-list" :size="21" />
+                    Ringkasan Biaya
+                </h2>
+
+                <span class="k-count" id="kCount">0 Item</span>
+            </div>
+
+            <dl class="k-rows">
+
+                <div>
+                    <dt id="kSubLabel">Subtotal Menu</dt>
+                    <dd id="kSubtotal">Rp 0</dd>
+                </div>
+
+                <div class="green">
+                    <dt>
+                        <x-icon name="leaf" :size="14" />
+                        Diskon Wadah Hijau
+                    </dt>
+                    <dd id="kDiskon">-Rp 0</dd>
+                </div>
+
+                <div>
+                    <dt>
+                        Biaya Layanan &amp; Kebersihan
+                        <span class="k-help-icon" title="Biaya layanan dan kebersihan">ⓘ</span>
+                    </dt>
+                    <dd class="green">Gratis (Rp 0)</dd>
+                </div>
+
+                <div>
+                    <dt>Biaya Pengemasan</dt>
+                    <dd id="kPack">Rp 0</dd>
+                </div>
+
+            </dl>
+
+            <div class="k-total">
+
+                <div>
+                    <small>Total Tagihan</small>
+                    <em>SUDAH TERMASUK PAJAK</em>
+                </div>
+
+                <strong id="kTotal">Rp 0</strong>
+
+            </div>
+
+            <button type="button" class="k-pay" id="kPay" disabled>
+                Lanjut ke Pembayaran
+
+                <x-icon name="arrow-right" :size="19" />
+            </button>
+
+            <p class="k-warn" id="kWarn" hidden></p>
+
+            <div class="k-secure">
+                <span>
+                    <x-icon name="lock" :size="13" />
+                    Transaksi Terenkripsi
+                </span>
+
+                <span class="k-secure-code">
+                    Pembayaran Aman
+                </span>
+            </div>
+
+        </section>
+
+        {{-- BANTUAN PESANAN --}}
+        <section class="k-help">
+
+            <span class="k-help-avatar">
+                <x-icon name="headset" :size="19" />
+            </span>
+
             <div>
-                <dt id="kSubLabel">Subtotal Menu</dt>
-                <dd id="kSubtotal">Rp 0</dd>
+                <strong>Kendala Pesanan?</strong>
+
+                <p>
+                    Hubungi Helpdesk Kantin UPNVJ via WhatsApp di
+                    <strong>0812-9900-VTRN</strong>
+                    (Pukul 07.30 – 17.00 WIB).
+                </p>
             </div>
 
-            <div class="green">
-                <dt>Diskon Wadah Hijau</dt>
-                <dd id="kDiskon">-Rp 0</dd>
-            </div>
-
-            <div>
-                <dt>Biaya Layanan &amp; Kebersihan</dt>
-                <dd class="green">Gratis (Rp 0)</dd>
-            </div>
-
-            <div>
-                <dt>Biaya Pengemasan</dt>
-                <dd id="kPack">Rp 0</dd>
-            </div>
-        </dl>
-
-        <div class="k-total">
-            <div>
-                <small>Total Tagihan</small>
-                <em>SUDAH TERMASUK PAJAK</em>
-            </div>
-
-            <strong id="kTotal">Rp 0</strong>
-        </div>
-
-        <button type="button" class="k-pay" id="kPay" disabled>
-            Lanjut ke Pembayaran QRIS
-
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 12h14M12 5l7 7-7 7"/>
-            </svg>
-        </button>
-
-        <p class="k-warn" id="kWarn" hidden></p>
-
-        <p class="k-note">
-            Nomor antrean dan QR pickup terbit otomatis setelah
-            verifikasi pembayaran QRIS berhasil.
-        </p>
+        </section>
 
     </aside>
 
 </div>
 
-{{-- BAR BAYAR (HANYA TAMPIL DI MOBILE) --}}
+{{-- BAR BAYAR MOBILE --}}
 <div class="k-mobbar">
     <div class="k-mobtotal">
         <small>Total Tagihan</small>
@@ -168,7 +175,7 @@
     </div>
 
     <button type="button" class="k-mobpay" id="kMobPay" disabled>
-        Bayar QRIS
+        Bayar
     </button>
 </div>
 
