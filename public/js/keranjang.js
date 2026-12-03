@@ -9,6 +9,7 @@
     var uid =
         (document.querySelector('meta[name="user-id"]') || {}).content ||
         "guest";
+
     var KEY = "kantin_keranjang_" + uid;
     var OPSI_KEY = "kantin_opsi_" + uid;
 
@@ -28,6 +29,21 @@
     var loaded = false;
     var submitting = false;
 
+    // ===== Update badge ikon keranjang =====
+    function updateHeaderCartCount() {
+        var badge = document.getElementById("headerCartCount");
+        if (!badge) return;
+
+        var total = items.reduce(function (sum, item) {
+            return sum + Number(item.qty || 0);
+        }, 0);
+
+        badge.textContent = total;
+        badge.hidden = total === 0;
+    }
+
+    updateHeaderCartCount();
+
     // ===== Penyimpanan =====
     function load() {
         try {
@@ -41,6 +57,9 @@
         try {
             localStorage.setItem(KEY, JSON.stringify(items));
         } catch (e) {}
+
+        updateHeaderCartCount();
+        window.dispatchEvent(new Event("cartUpdated"));
     }
 
     function loadOpsi() {
@@ -136,6 +155,7 @@
                 "</div>";
 
             summary();
+            updateHeaderCartCount();
             return;
         }
 
@@ -196,8 +216,10 @@
             .join("");
 
         summary();
+        updateHeaderCartCount();
     }
 
+    // ===== Tampilan setiap menu =====
     function rowHtml(it) {
         var d = data[it.id];
         var ok = !!(d && d.tersedia);
@@ -215,6 +237,14 @@
 
         var maxed = ok && it.qty >= d.stok;
 
+        // Tombol hapus dipindahkan ke sebelah tombol jumlah.
+        var deleteButton =
+            '<button type="button" class="k-del" data-act="del" aria-label="Hapus ' +
+            esc(nama) +
+            '">' +
+            ICON_TRASH +
+            "</button>";
+
         return (
             '<article class="k-item' +
             (ok ? "" : " off") +
@@ -225,6 +255,7 @@
             foto +
             "</div>" +
             '<div class="k-info">' +
+            // Nama dan deskripsi menu
             '<div class="k-title">' +
             "<div><h3>" +
             esc(nama) +
@@ -232,12 +263,8 @@
             "<p>" +
             esc(d ? d.deskripsi : "") +
             "</p></div>" +
-            '<button type="button" class="k-del" data-act="del" aria-label="Hapus ' +
-            esc(nama) +
-            '">' +
-            ICON_TRASH +
-            "</button>" +
             "</div>" +
+            // Catatan menu
             (ok
                 ? '<label class="k-note-box">' +
                   ICON_NOTE +
@@ -251,10 +278,12 @@
                       ? "Menu ini sedang habis atau tidak tersedia. Hapus dari keranjang untuk melanjutkan."
                       : "Menu ini sudah tidak ada. Hapus dari keranjang untuk melanjutkan.") +
                   "</p>") +
+            // Harga, tombol jumlah, dan tombol hapus
             '<div class="k-price-row">' +
             '<strong class="k-price">' +
             rupiah(harga) +
             "</strong>" +
+            '<div class="k-item-actions">' +
             (ok
                 ? '<div class="k-qty">' +
                   '<button type="button" data-act="minus" aria-label="Kurangi"' +
@@ -268,6 +297,8 @@
                   ">+</button>" +
                   "</div>"
                 : "") +
+            deleteButton +
+            "</div>" +
             "</div>" +
             "</div>" +
             "</article>"
@@ -347,6 +378,7 @@
 
         if (act === "plus") it.qty += 1;
         if (act === "minus" && it.qty > 1) it.qty -= 1;
+
         if (act === "del") {
             items = items.filter(function (i) {
                 return Number(i.id) !== id;
@@ -439,6 +471,7 @@
 
                         if (json.errors) {
                             var firstError = Object.values(json.errors)[0];
+
                             if (firstError && firstError.length) {
                                 message = firstError[0];
                             }
@@ -460,6 +493,9 @@
                 // Hapus keranjang hanya setelah server berhasil membuat transaksi.
                 localStorage.removeItem(KEY);
                 localStorage.removeItem(OPSI_KEY);
+
+                items = [];
+                updateHeaderCartCount();
 
                 window.location.href = json.redirect;
             })
@@ -485,6 +521,17 @@
         if (e.persisted) {
             items = load();
             opsi = loadOpsi();
+
+            updateHeaderCartCount();
+            fetchDetail();
+        }
+    });
+
+    // ===== Sinkronisasi jika localStorage berubah dari tab lain =====
+    window.addEventListener("storage", function (e) {
+        if (e.key === KEY) {
+            items = load();
+            updateHeaderCartCount();
             fetchDetail();
         }
     });

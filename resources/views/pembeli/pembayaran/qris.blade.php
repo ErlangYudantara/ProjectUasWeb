@@ -1,248 +1,289 @@
 @extends('layouts.pembeli')
 
+@section('title', 'Pembayaran QRIS - Kantin UPNVJ')
+
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('css/keranjang.css') }}">
     <link rel="stylesheet" href="{{ asset('css/pembayaran-qris.css') }}">
 @endpush
 
-@section('content')
 @section('topnav')
     @include('layouts._topnav')
 @endsection
+
+@section('content')
 @php
     $user = auth()->user();
-    $namaPemesan = $user->nama ?? 'Pembeli';
-    $identitas = collect([$user->nomor_identitas ?? null, ucfirst($user->role ?? '')])->filter()->implode(' • ');
 
+    $subtotal = (float) $order->details->sum('subtotal');
+    $total = (float) $order->total_harga;
+    $diskon = max($subtotal - $total, 0);
+    $biayaLayanan = 0;
+
+    $nomorPesanan = $order->nomor_pesanan ?? ('UPN-' . str_pad($order->id, 4, '0', STR_PAD_LEFT));
+    $referensi = 'UPN-QRIS-' . $order->id;
     $isBungkus = ($order->opsi_penyajian ?? 'makan') === 'bungkus';
 
-    $perStan = $order->details->groupBy(fn ($d) => $d->menu->tenant_id ?? 0);
-    $subtotal = $order->details->sum('subtotal');
-    $total = (float) $order->total_harga;          // sama dengan jumlah yang dibayar
-    $diskon = max($subtotal - $total, 0);
-    $biayaLayanan = 2000;
-    $jumlahMenu = $order->details->sum('jumlah');
-    $referensi = 'ORD-' . str_pad($order->id, 5, '0', STR_PAD_LEFT);
+    $sudahBayar = optional($order->payment)->status_pembayaran === 'berhasil';
 @endphp
 
-{{-- STEPPER --}}
-<ol class="k-steps" aria-label="Langkah pemesanan">
-    <li class="done">
-        <span class="k-step-dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
-        <span><small>Langkah 01</small><strong>Pilih Menu</strong></span>
-    </li>
-    <li class="line done"></li>
-    <li class="done">
-        <span class="k-step-dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
-        <span><small>Langkah 02</small><strong>Keranjang Pesanan</strong></span>
-    </li>
-    <li class="line done"></li>
-    <li class="on">
-        <span class="k-step-dot">3</span>
-        <span><small>Langkah 03</small><strong>Pembayaran QRIS</strong></span>
-    </li>
-</ol>
-
-<div class="qp">
-
-    <div class="qp-topbar">
-        <a href="{{ route('menu.index') }}" class="qp-back">&larr; Kembali ke Menu Makanan</a>
-        <span class="qp-secure"><i></i> SESI PEMBAYARAN AMAN &bull; MODE DEMO</span>
-    </div>
-
-    @if (session('success')) <div class="qp-alert">{{ session('success') }}</div> @endif
-    @if (session('error')) <div class="qp-alert error">{{ session('error') }}</div> @endif
-
+<div class="qp-page">
     <div class="qp-grid">
 
-        {{-- ================= KIRI ================= --}}
-        <div class="qp-left">
+        {{-- PANEL KIRI: PEMBAYARAN QRIS --}}
+        <section class="qp-card qp-left">
 
-            <section class="qp-card">
-                <div class="qp-card-head">
-                    <h2>Informasi Pemesanan</h2>
-                    <span class="qp-pill green">SIVITAS UPNVJ</span>
-                </div>
+            <div class="qp-heading">
+                <h2>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM19 14h2v2h-2zM19 19h2v2h-2zM14 19h2v2h-2z"/>
+                    </svg>
+                    Pembayaran QRIS
+                </h2>
+                <span class="qp-method">QRIS <i>|</i> GPN</span>
+            </div>
 
-                <div class="qp-info-grid">
-                    <div class="qp-box">
-                        <small>PEMESAN</small>
-                        <strong>{{ $namaPemesan }}</strong>
-                        @if ($identitas) <span>{{ $identitas }}</span> @endif
+            @if (session('success'))
+                <div class="qp-alert">{{ session('success') }}</div>
+            @endif
+
+            @if (session('error'))
+                <div class="qp-alert error">{{ session('error') }}</div>
+            @endif
+
+            <div class="qp-timer">
+                <span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="13" r="8"/>
+                        <path d="M12 9v4l3 2M9 2h6M12 2v3"/>
+                    </svg>
+                    Selesaikan transaksi sebelum waktu habis:
+                </span>
+                <strong id="qp-countdown">14:57</strong>
+            </div>
+
+            <div class="qp-merchant">
+                <small>MERCHANT PENERIMA RESMI</small>
+                <strong>UPNVJ GREEN CANTEEN</strong>
+                <span>NMID: ID10240982314 • Kampus Pondok Labu</span>
+            </div>
+
+            {{-- QR CODE DEMO --}}
+            <div class="qp-qr-wrap">
+                <div class="qp-qr-frame">
+                    <span class="corner tl"></span>
+                    <span class="corner tr"></span>
+                    <span class="corner bl"></span>
+                    <span class="corner br"></span>
+
+                    <div class="qp-qr" id="qp-qr">
+                        <svg viewBox="0 0 29 29" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+                            <rect width="29" height="29" fill="#fff"/>
+                            <g fill="#102333">
+                                <path d="M1 1h9v9H1z M2 2v7h7V2z" fill-rule="evenodd"/>
+                                <rect x="3.5" y="3.5" width="4" height="4"/>
+                                <path d="M19 1h9v9h-9z M20 2v7h7V2z" fill-rule="evenodd"/>
+                                <rect x="21.5" y="3.5" width="4" height="4"/>
+                                <path d="M1 19h9v9H1z M2 20v7h7v-7z" fill-rule="evenodd"/>
+                                <rect x="3.5" y="21.5" width="4" height="4"/>
+
+                                <rect x="12" y="1" width="2" height="2"/>
+                                <rect x="15" y="2" width="3" height="1"/>
+                                <rect x="12" y="4" width="2" height="3"/>
+                                <rect x="15" y="5" width="3" height="2"/>
+                                <rect x="11" y="9" width="2" height="2"/>
+                                <rect x="15" y="9" width="2" height="2"/>
+                                <rect x="18" y="11" width="3" height="2"/>
+                                <rect x="23" y="12" width="3" height="3"/>
+                                <rect x="1" y="12" width="3" height="2"/>
+                                <rect x="5" y="12" width="2" height="2"/>
+                                <rect x="9" y="12" width="2" height="2"/>
+                                <rect x="13" y="13" width="3" height="2"/>
+                                <rect x="2" y="15" width="3" height="3"/>
+                                <rect x="7" y="16" width="2" height="2"/>
+                                <rect x="12" y="17" width="2" height="2"/>
+                                <rect x="16" y="16" width="3" height="2"/>
+                                <rect x="21" y="16" width="3" height="2"/>
+                                <rect x="26" y="17" width="2" height="2"/>
+                                <rect x="12" y="21" width="2" height="2"/>
+                                <rect x="15" y="21" width="3" height="2"/>
+                                <rect x="20" y="20" width="3" height="3"/>
+                                <rect x="25" y="21" width="3" height="2"/>
+                                <rect x="12" y="24" width="3" height="2"/>
+                                <rect x="17" y="25" width="2" height="3"/>
+                                <rect x="21" y="25" width="4" height="2"/>
+                                <rect x="26" y="25" width="2" height="2"/>
+                            </g>
+                        </svg>
+
+                        <div class="qp-logo-center">UPN</div>
                     </div>
 
-                    <div class="qp-box blue">
-                        <small>METODE KONSUMSI</small>
-                        <div class="qp-toggle">
-                            <span class="{{ $isBungkus ? '' : 'on' }}">Makan di Tempat</span>
-                            <span class="{{ $isBungkus ? 'on' : '' }}">Bungkus (Take Away)</span>
-                        </div>
-                    </div>
+                    <small>Kode Ref: <b>{{ $referensi }}</b></small>
                 </div>
-            </section>
+            </div>
 
-            <section class="qp-card">
-                <div class="qp-card-head">
-                    <h2>Rincian Menu</h2>
-                    <span class="qp-muted">{{ $jumlahMenu }} Menu &bull; {{ $perStan->count() }} Stand Kantin</span>
+            <div class="qp-actions">
+                <button type="button" class="qp-btn soft" id="qp-download">
+                    <span>↓</span> Unduh QR Code
+                </button>
+
+                <button type="button" class="qp-btn soft" id="qp-check">
+                    <span>↻</span> Cek Status Otomatis
+                </button>
+            </div>
+
+            <div class="qp-wallet-title">DAPAT DIBAYAR MENGGUNAKAN:</div>
+
+            <div class="qp-wallets">
+                @foreach (['BCA Mobile', 'Livin’ Mandiri', 'Wondr BNI', 'BRImo', 'GoPay', 'OVO', 'DANA', 'ShopeePay'] as $wallet)
+                    <span>{{ $wallet }}</span>
+                @endforeach
+            </div>
+
+            <p class="qp-demo-note">
+                Kode QR pada halaman ini merupakan simulasi untuk keperluan tugas.
+                Tidak menerima pembayaran sungguhan.
+            </p>
+        </section>
+
+        {{-- PANEL KANAN: RINGKASAN TAGIHAN --}}
+        <aside class="qp-card qp-summary">
+
+            <div class="qp-summary-head">
+                <div>
+                    <small>RINGKASAN TAGIHAN</small>
+                    <h2>ID: #{{ $nomorPesanan }}</h2>
                 </div>
 
-                @foreach ($perStan as $tenantId => $items)
-                    @php
-                        $tenant = optional($items->first()->menu)->tenant;
-                        $lokasi = $tenant->lokasi ?? null;
-                    @endphp
-                    <div class="qp-stan">
-                        <div class="qp-stan-head">
-                            <span class="qp-num">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
-                            <div>
-                                <h3>{{ $tenant->nama_stan ?? 'Stan #'.$tenantId }}</h3>
-                                @if ($lokasi) <small>{{ $lokasi }}</small> @endif
-                            </div>
-                            <span class="qp-pill orange">Stand #{{ str_pad($tenantId, 2, '0', STR_PAD_LEFT) }}</span>
-                        </div>
+                <span class="qp-badge">
+                    {{ $isBungkus ? 'DIBUNGKUS' : 'MAKAN DI TEMPAT' }}
+                </span>
+            </div>
 
-                        @foreach ($items as $d)
-                            @php $foto = optional($d->menu)->foto_url; @endphp
-                            <div class="qp-item">
-                                @if ($foto)
-                                    <img src="{{ $foto }}" alt="{{ $d->menu->nama_menu }}" loading="lazy">
-                                @else
-                                    <div class="qp-noimg"></div>
+            <div class="qp-total-box">
+                <span>Total yang Harus Dibayar:</span>
+                <strong>Rp {{ number_format($total, 0, ',', '.') }}</strong>
+                <small>♙ Terverifikasi aman & tanpa biaya admin tambahan</small>
+            </div>
+
+            <div class="qp-detail">
+                <h3>RINCIAN MENU</h3>
+
+                @foreach ($order->details as $detail)
+                    <div class="qp-menu-row">
+                        <div>
+                            <strong>{{ $detail->jumlah }}× {{ $detail->menu->nama_menu ?? 'Menu' }}</strong>
+                            <small>
+                                {{ $detail->menu->tenant->nama_stan ?? 'Kantin UPNVJ' }}
+                                @if ($detail->catatan)
+                                    • {{ $detail->catatan }}
                                 @endif
-                                <div class="qp-item-info">
-                                    <strong>{{ $d->menu->nama_menu ?? 'Menu' }}</strong>
-                                    @if ($d->catatan)
-                                        <small>Catatan: {{ $d->catatan }}</small>
-                                    @endif
-                                </div>
-                                <div class="qp-item-price">
-                                    <small>{{ $d->jumlah }}x</small>
-                                    <strong>Rp {{ number_format($d->subtotal, 0, ',', '.') }}</strong>
-                                </div>
-                            </div>
-                        @endforeach
+                            </small>
+                        </div>
+
+                        <strong>Rp {{ number_format($detail->subtotal, 0, ',', '.') }}</strong>
                     </div>
                 @endforeach
+            </div>
 
-                <div class="qp-sum">
-                    <div class="qp-sum-row"><span>Subtotal Pesanan</span><span>Rp {{ number_format($subtotal, 0, ',', '.') }}</span></div>
-                    <div class="qp-sum-row">
-                        <span>Biaya Layanan Platform</span>
-                        <span><s>Rp {{ number_format($biayaLayanan, 0, ',', '.') }}</s> <b class="qp-free">GRATIS</b></span>
-                    </div>
-                    <div class="qp-sum-row"><span>Diskon Wadah Hijau</span><span>- Rp {{ number_format($diskon, 0, ',', '.') }}</span></div>
-                    <div class="qp-sum-total">
-                        <div>
-                            <strong>Total Pembayaran</strong>
-                            <small>Termasuk pajak &amp; izin resmi UPNVJ</small>
-                        </div>
-                        <strong class="qp-total-amount">Rp {{ number_format($total, 0, ',', '.') }}</strong>
-                    </div>
-                </div>
-            </section>
-        </div>
-
-        {{-- ================= KANAN ================= --}}
-        <aside class="qp-right">
-            <section class="qp-card qp-pay">
-                <div class="qp-pay-head">
-                    <div>
-                        <strong>QRIS</strong>
-                        <small>Pembayaran Digital Kantin</small>
-                    </div>
-                    <span class="qp-pill blue">DEMO</span>
+            <div class="qp-summary-foot">
+                <div>
+                    <span>♧ Diskon Wadah Hijau</span>
+                    <strong>-Rp {{ number_format($diskon, 0, ',', '.') }}</strong>
                 </div>
 
-                <div class="qp-merchant"><span>Merchant:</span><b>KANTIN TERPADU UPNVJ - JAKARTA</b></div>
-
-                <div class="qp-timer">
-                    <span>Selesaikan dalam</span>
-                    <strong id="qp-countdown">05:00</strong>
+                <div>
+                    <span>♧ Biaya Layanan & Kebersihan</span>
+                    <strong class="free">Gratis (Rp 0)</strong>
                 </div>
+            </div>
 
-                <div class="qp-qr">
-                    <svg viewBox="0 0 29 29" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
-                        <g fill="#0f172a">
-                            <path d="M1 1h9v9H1z M2 2v7h7V2z"/><rect x="3.5" y="3.5" width="4" height="4"/>
-                            <path d="M19 1h9v9h-9z M20 2v7h7V2z"/><rect x="21.5" y="3.5" width="4" height="4"/>
-                            <path d="M1 19h9v9H1z M2 20v7h7v-7z"/><rect x="3.5" y="21.5" width="4" height="4"/>
-                            <rect x="12" y="1" width="2" height="2"/><rect x="15" y="2" width="3" height="1"/>
-                            <rect x="12" y="4" width="2" height="3"/><rect x="15" y="5" width="3" height="2"/>
-                            <rect x="1" y="12" width="3" height="2"/><rect x="5" y="12" width="2" height="2"/>
-                            <rect x="9" y="12" width="3" height="2"/><rect x="14" y="12" width="2" height="2"/>
-                            <rect x="19" y="12" width="2" height="2"/><rect x="23" y="12" width="3" height="3"/>
-                            <rect x="2" y="15" width="3" height="3"/><rect x="7" y="16" width="2" height="2"/>
-                            <rect x="12" y="15" width="3" height="3"/><rect x="17" y="16" width="2" height="2"/>
-                            <rect x="21" y="16" width="3" height="2"/><rect x="26" y="17" width="2" height="2"/>
-                            <rect x="12" y="20" width="2" height="2"/><rect x="15" y="21" width="3" height="2"/>
-                            <rect x="20" y="20" width="3" height="3"/><rect x="25" y="21" width="3" height="2"/>
-                            <rect x="12" y="24" width="3" height="2"/><rect x="17" y="25" width="2" height="3"/>
-                            <rect x="21" y="25" width="4" height="2"/><rect x="26" y="25" width="2" height="2"/>
-                        </g>
-                        <circle cx="14.5" cy="14.5" r="2.4" fill="#fff"/>
-                        <circle cx="14.5" cy="14.5" r="1.8" fill="#166534"/>
-                    </svg>
-                    <small>REF: {{ $referensi }} &bull; BUKAN QR SUNGGUHAN</small>
-                </div>
-
-                <div class="qp-wallets">
-                    @foreach (['GoPay','OVO','DANA','ShopeePay','BCA Mobile','Livin Mandiri','BRImo'] as $w)
-                        <span>{{ $w }}</span>
-                    @endforeach
-                </div>
-
-                {{-- Satu-satunya tombol: bayar lalu pindah ke Status Pesanan --}}
+            @if ($sudahBayar)
+                <a href="{{ route('status-pesanan.show', $order->id) }}" class="qp-status-btn">
+                    Lihat Status <span>→</span>
+                </a>
+            @else
                 <form method="POST" action="{{ route('pembayaran.simulasi', $order->id) }}" id="qp-pay-form">
                     @csrf
-                    <button type="submit" id="qp-pay-btn" class="qp-btn primary">&#10003; Saya Sudah Membayar</button>
+                    <button type="submit" class="qp-status-btn" id="qp-pay-btn">
+                        Lihat Status <span>→</span>
+                    </button>
                 </form>
+            @endif
 
-                <p class="qp-demo-note">Ini simulasi pembayaran untuk keperluan tugas. Tidak ada transaksi uang sungguhan.</p>
-            </section>
-
-            <section class="qp-card qp-steps">
-                <h4>3 Langkah Mudah Pembayaran</h4>
-                <div><span>1</span><p>Buka aplikasi mobile banking atau dompet digital (e-wallet) favoritmu.</p></div>
-                <div><span>2</span><p>Pilih menu <b>Bayar / QRIS</b>, lalu pindai (scan) kode QR di atas.</p></div>
-                <div><span>3</span><p>Periksa nama penerima <b>Kantin UPNVJ</b>, masukkan PIN Anda, lalu klik tombol verifikasi di atas.</p></div>
-            </section>
         </aside>
-
     </div>
 </div>
 
 <script>
-    (function () {
-        var sisa = 5 * 60;
-        var el = document.getElementById('qp-countdown');
-        var btn = document.getElementById('qp-pay-btn');
-        var form = document.getElementById('qp-pay-form');
+(function () {
+    const countdown = document.getElementById('qp-countdown');
+    const downloadButton = document.getElementById('qp-download');
+    const checkButton = document.getElementById('qp-check');
+    const form = document.getElementById('qp-pay-form');
+    const payButton = document.getElementById('qp-pay-btn');
 
-        function tampil() {
-            var m = String(Math.floor(sisa / 60)).padStart(2, '0');
-            var s = String(sisa % 60).padStart(2, '0');
-            el.textContent = m + ':' + s;
-        }
-        tampil();
+    let remaining = 5 * 60 - 3;
 
-        var t = setInterval(function () {
-            sisa--;
-            if (sisa <= 0) {
-                clearInterval(t);
-                el.textContent = '00:00';
-                btn.disabled = true;
-                btn.textContent = 'Waktu habis, muat ulang halaman';
-                return;
+    function updateCountdown() {
+        const minutes = String(Math.floor(remaining / 60)).padStart(2, '0');
+        const seconds = String(remaining % 60).padStart(2, '0');
+        countdown.textContent = minutes + ':' + seconds;
+    }
+
+    updateCountdown();
+
+    const timer = setInterval(function () {
+        remaining--;
+
+        if (remaining <= 0) {
+            clearInterval(timer);
+            remaining = 0;
+            countdown.textContent = '00:00';
+
+            if (payButton) {
+                payButton.disabled = true;
+                payButton.textContent = 'Waktu pembayaran habis';
             }
-            tampil();
-        }, 1000);
 
-        // Cegah klik ganda
+            return;
+        }
+
+        updateCountdown();
+    }, 1000);
+
+    // Unduh gambar QR demo dalam format SVG.
+    downloadButton.addEventListener('click', function () {
+        const svg = document.querySelector('#qp-qr svg').cloneNode(true);
+        svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+
+        const content = new XMLSerializer().serializeToString(svg);
+        const blob = new Blob([content], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'QRIS-' + @json($nomorPesanan) + '.svg';
+        link.click();
+
+        URL.revokeObjectURL(url);
+    });
+
+    // Muat ulang halaman untuk mengambil status terbaru dari database.
+    checkButton.addEventListener('click', function () {
+        checkButton.disabled = true;
+        checkButton.innerHTML = '<span>↻</span> Memeriksa...';
+        window.location.reload();
+    });
+
+    if (form) {
         form.addEventListener('submit', function () {
-            btn.disabled = true;
-            btn.textContent = 'Memproses...';
+            if (payButton) {
+                payButton.disabled = true;
+                payButton.textContent = 'Memproses...';
+            }
         });
-    })();
+    }
+})();
 </script>
 @endsection
