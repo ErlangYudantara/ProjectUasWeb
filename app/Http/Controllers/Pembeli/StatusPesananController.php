@@ -38,6 +38,9 @@ class StatusPesananController extends Controller
                 ->with('info', 'Tidak ada pesanan yang sedang berjalan.');
         }
 
+        // Teruskan pesan flash (mis. "Pembayaran berhasil") ke halaman show
+        session()->reflash();
+
         return redirect()->route('status-pesanan.show', $order->id);
     }
 

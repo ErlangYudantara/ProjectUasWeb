@@ -14,6 +14,21 @@
     <link rel="stylesheet" href="{{ asset('css/kantin.css') }}">
     <link rel="stylesheet" href="{{ asset('css/menu.css') }}">
     <link rel="stylesheet" href="{{ asset('css/user-menu.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/popup.css') }}">
+    <style>
+        .m-actions .pj-bell-wrap{position:relative}
+        .m-actions .m-icon-link{position:relative}
+        .m-actions button.m-icon-link{border:0;cursor:pointer;font:inherit}
+        .by-dot{position:absolute;top:7px;right:8px;width:10px;height:10px;border-radius:50%;background:#f2b705;border:2px solid #fff}
+        .by-dot[hidden]{display:none}
+        .pj-notif-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+        .pj-notif-clear{border:0;background:none;padding:0;font:inherit;font-size:12px;font-weight:700;color:#c0201c;cursor:pointer}
+        .pj-notif-clear:hover{text-decoration:underline}
+        .pj-notif-row{display:flex;align-items:stretch;border-bottom:1px solid #eef2fa}
+        .pj-notif-row .pj-notif-item{flex:1;min-width:0;border-bottom:0}
+        .pj-notif-x{flex:none;width:34px;border:0;background:none;font-size:18px;line-height:1;color:#9aa5b5;cursor:pointer}
+        .pj-notif-x:hover{background:#fde2e0;color:#c0201c}
+    </style>
 
     @stack('styles')
 </head>
@@ -44,9 +59,18 @@
             <span class="m-cart-badge" id="headerCartCount">0</span>
         </a>
 
-        <a href="#" class="m-icon-link" aria-label="Notifikasi">
-            <x-icon name="bell" :size="20" />
-        </a>
+        @auth
+            <div class="pj-bell-wrap">
+                <button type="button" class="m-icon-link" id="byBell" aria-label="Notifikasi">
+                    <x-icon name="bell" :size="20" />
+                    <span class="by-dot" id="byDot" hidden></span>
+                </button>
+            </div>
+        @else
+            <a href="{{ route('login') }}" class="m-icon-link" aria-label="Notifikasi">
+                <x-icon name="bell" :size="20" />
+            </a>
+        @endauth
 
         @auth
             <x-user-menu />
@@ -87,6 +111,10 @@
 <script src="{{ asset('js/keranjang-badge.js') }}" defer></script>
 <script src="{{ asset('js/favorit.js') }}" defer></script>
 
+@include('layouts._popup')
+@auth
+    @include('layouts._pembeli-bell')
+@endauth
 @stack('scripts')
 
 </body>

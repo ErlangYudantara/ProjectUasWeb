@@ -10,6 +10,7 @@ use App\Http\Controllers\Pembeli\MenuController;
 use App\Http\Controllers\Pembeli\CartController;
 use App\Http\Controllers\Pembeli\CheckoutController;
 use App\Http\Controllers\Pembeli\StatusPesananController;
+use App\Http\Controllers\Pembeli\NotificationController as PembeliNotificationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Penjual\StatusController;
 use App\Http\Controllers\Penjual\DashboardController as PenjualDashboardController;
@@ -53,6 +54,17 @@ Route::middleware('auth')->group(function () {
     Route::get('/pembeli/dashboard', fn () => redirect()->route('stan.index'))
         ->name('pembeli.dashboard');
 
+    // Notifikasi pembeli (lonceng)
+    Route::get('/pembeli/notifikasi', [PembeliNotificationController::class, 'index'])
+        ->name('pembeli.notifikasi');
+    Route::post('/pembeli/notifikasi/baca', [PembeliNotificationController::class, 'baca'])
+        ->name('pembeli.notifikasi.baca');
+    Route::delete('/pembeli/notifikasi/{id}', [PembeliNotificationController::class, 'hapus'])
+        ->whereNumber('id')
+        ->name('pembeli.notifikasi.hapus');
+    Route::delete('/pembeli/notifikasi', [PembeliNotificationController::class, 'hapusSemua'])
+        ->name('pembeli.notifikasi.hapus-semua');
+
     // Checkout & pembayaran
     Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
     Route::get('/pembayaran/{id}', [CheckoutController::class, 'show'])->name('pembayaran.show');
@@ -60,7 +72,7 @@ Route::middleware('auth')->group(function () {
 
     // Status pesanan pembeli
     Route::get('/status-pesanan', [StatusPesananController::class, 'index'])->name('status-pesanan.index');
-     Route::get('/status-pesanan/{id}/status', [StatusPesananController::class, 'status'])->name('status-pesanan.status');
+    Route::get('/status-pesanan/{id}/status', [StatusPesananController::class, 'status'])->name('status-pesanan.status');
     Route::get('/status-pesanan/{id}', [StatusPesananController::class, 'show'])->name('status-pesanan.show');
 
     // Penjual: status verifikasi (boleh dibuka sebelum disetujui)
@@ -72,14 +84,14 @@ Route::middleware('auth')->group(function () {
     Route::middleware(PenjualDisetujui::class)->group(function () {
         Route::get('/penjual/dashboard', [PenjualDashboardController::class, 'index'])
             ->name('penjual.dashboard');
-    
-    Route::put('/penjual/profil/password', [PenjualTenantController::class, 'updatePassword'])
-    ->name('penjual.profil.password');
+
+        Route::put('/penjual/profil/password', [PenjualTenantController::class, 'updatePassword'])
+            ->name('penjual.profil.password');
 
         // {orderTenant} = id baris order_tenants (status per stan)
         Route::patch('/penjual/pesanan/{orderTenant}/status', [PenjualOrderController::class, 'updateStatus'])
             ->name('penjual.pesanan.status');
-        
+
         // Penjual: Kelola Menu
         Route::get('/penjual/menu', [\App\Http\Controllers\Penjual\MenuController::class, 'index'])
             ->name('penjual.menu.index');
@@ -104,23 +116,23 @@ Route::middleware('auth')->group(function () {
 
         Route::get('/penjual/notifikasi', [\App\Http\Controllers\Penjual\NotifikasiController::class, 'index'])
             ->name('penjual.notifikasi');
-        
+
         // Penjual: Laporan Penjualan
         Route::get('/penjual/laporan', [LaporanController::class, 'index'])
             ->name('penjual.laporan.index');
 
         Route::get('/penjual/laporan/unduh', [LaporanController::class, 'download'])
             ->name('penjual.laporan.download');
-        
-         // Penjual: Profil Toko
+
+        // Penjual: Profil Toko
         Route::get('/penjual/profil', [PenjualTenantController::class, 'edit'])
             ->name('penjual.profil.index');
         Route::put('/penjual/profil', [PenjualTenantController::class, 'update'])
             ->name('penjual.profil.update');
     });
 
-        // Admin
-        Route::middleware(HanyaAdmin::class)->prefix('admin')->name('admin.')->group(function () {
+    // Admin
+    Route::middleware(HanyaAdmin::class)->prefix('admin')->name('admin.')->group(function () {
         Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
         Route::get('/dashboard/unduh', [AdminDashboardController::class, 'unduh'])->name('dashboard.unduh');
         Route::get('notifikasi', [\App\Http\Controllers\Admin\NotifikasiController::class, 'index'])->name('notifikasi');
@@ -129,6 +141,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/validasi', [ValidasiController::class, 'index'])->name('validasi');
         Route::post('/validasi/{tenant}/setujui', [ValidasiController::class, 'setujui'])->name('validasi.setujui');
         Route::post('/validasi/{tenant}/tolak', [ValidasiController::class, 'tolak'])->name('validasi.tolak');
+
         // Status Stan
         Route::get('/status-stan', [StatusStanController::class, 'index'])
             ->name('status-stan');
@@ -144,8 +157,7 @@ Route::middleware('auth')->group(function () {
             ->name('profil.informasi');
 
         Route::put('/profil/password', [AdminProfileController::class, 'updatePassword'])
-            ->name('profil.password');    
-            
+            ->name('profil.password');
     });
 
     // Profil

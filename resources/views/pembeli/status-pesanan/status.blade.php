@@ -53,40 +53,6 @@
 
 <div class="status-page">
 
-    {{-- NOTIFIKASI PEMBAYARAN --}}
-    @if(session('success') && $pembayaranBerhasil)
-        <div class="status-notification" id="statusNotification">
-
-            <div class="notification-heading">
-                <h2>Notification</h2>
-
-                <button type="button"
-                    class="notification-close"
-                    id="notificationClose"
-                    aria-label="Tutup notifikasi">
-                    ×
-                </button>
-            </div>
-
-            <div class="notification-content">
-                <div class="notification-icon">
-                    <svg viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="1.8"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="5" y="4" width="14" height="17" rx="2"/>
-                        <path d="M9 4V2h6v2M9 10h6M9 14h6M9 18h3"/>
-                    </svg>
-                </div>
-
-                <div>
-                    <strong>Pembayaran Berhasil</strong>
-                    <small>Baru saja</small>
-                </div>
-            </div>
-
-        </div>
-    @endif
-
     {{-- KARTU UTAMA STATUS PESANAN --}}
     <main
         class="status-main-card"
@@ -371,36 +337,6 @@
 
 {{-- JAVASCRIPT --}}
 @push('scripts')
-
-    {{-- Notifikasi pembayaran --}}
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const notification = document.getElementById('statusNotification');
-            const closeButton = document.getElementById('notificationClose');
-
-            if (!notification) return;
-
-            let removed = false;
-
-            function closeNotification() {
-                if (removed) return;
-
-                removed = true;
-                notification.classList.add('notification-hide');
-
-                setTimeout(function () {
-                    notification.remove();
-                }, 300);
-            }
-
-            const notificationTimer = setTimeout(closeNotification, 2000);
-
-            closeButton?.addEventListener('click', function () {
-                clearTimeout(notificationTimer);
-                closeNotification();
-            });
-        });
-    </script>
 
     {{-- AJAX status pesanan --}}
     <script src="{{ asset('js/status-pesanan.js') }}" defer></script>
