@@ -50,6 +50,11 @@ Route::middleware('guest')->group(function () {
 
 // Area setelah login
 Route::middleware('auth')->group(function () {
+Route::get('/status-pesanan/{id}', [StatusPesananController::class, 'show'])->name('status-pesanan.show');
+
+    // Riwayat pembelian pembeli
+    Route::get('/riwayat-pembelian', [\App\Http\Controllers\Pembeli\OrderController::class, 'riwayat'])
+        ->name('pembeli.riwayat');
 
     Route::get('/pembeli/dashboard', fn () => redirect()->route('stan.index'))
         ->name('pembeli.dashboard');

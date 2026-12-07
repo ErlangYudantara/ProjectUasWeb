@@ -6,10 +6,6 @@
     <link rel="stylesheet" href="{{ asset('css/pembayaran-qris.css') }}">
 @endpush
 
-@section('topnav')
-    @include('layouts._topnav')
-@endsection
-
 @section('content')
 @php
     $user = auth()->user();

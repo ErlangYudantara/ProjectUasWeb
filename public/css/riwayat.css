@@ -1,0 +1,143 @@
+/* Halaman Riwayat Pembelian - semua class berawalan rw- agar tidak bentrok */
+.rw-wrap {
+    --rw-aksen: #064e2b;
+    --rw-aksen-gelap: #064e2b;
+    --rw-teks: #1f2328;
+    --rw-redup: #6b7280;
+    --rw-garis: #e5e7eb;
+    --rw-hijau-bg: #e6f4ea;
+    --rw-hijau: #1e7a3c;
+
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 24px 16px 48px;
+    color: var(--rw-teks);
+}
+
+.rw-title {
+    margin: 0 0 20px;
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+.rw-card {
+    background: #fff;
+    border: 1px solid var(--rw-garis);
+    border-radius: 12px;
+    margin-bottom: 16px;
+    overflow: hidden;
+}
+
+.rw-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--rw-garis);
+}
+
+.rw-stan { font-weight: 700; }
+.rw-waktu { color: var(--rw-redup); font-size: 0.9rem; margin-left: 4px; }
+
+.rw-status {
+    background: var(--rw-hijau-bg);
+    color: var(--rw-hijau);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.rw-items { padding: 6px 18px; }
+
+.rw-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+}
+.rw-item + .rw-item { border-top: 1px solid var(--rw-garis); }
+
+.rw-foto {
+    width: 56px;
+    height: 56px;
+    border-radius: 8px;
+    background: #e5e7eb;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.rw-info { flex: 1; min-width: 0; }
+.rw-nama { font-weight: 600; }
+.rw-qty { color: var(--rw-redup); font-size: 0.9rem; margin-top: 2px; }
+.rw-subtotal { font-weight: 600; white-space: nowrap; }
+
+.rw-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    border-top: 1px solid var(--rw-garis);
+    background: #fafafa;
+}
+
+.rw-label { display: block; color: var(--rw-redup); font-size: 0.85rem; }
+.rw-total { font-size: 1.15rem; font-weight: 700; }
+
+.rw-btn {
+    border: 0;
+    cursor: pointer;
+    background: var(--rw-aksen);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+.rw-btn:hover { background: var(--rw-aksen-gelap); }
+.rw-btn:focus-visible { outline: 3px solid #fdba74; outline-offset: 2px; }
+
+.rw-kosong {
+    padding: 40px 18px;
+    text-align: center;
+    color: var(--rw-redup);
+}
+
+/* Pagination */
+.rw-pagination {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin: 20px 0 32px;
+}
+.rw-page {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #fff;
+    color: #374151;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+.rw-page:hover:not(.active):not(.disabled) { background: #f3f4f6; }
+.rw-page.active {
+    background: #064e2b;
+    border-color: #064e2b;
+    color: #fff;
+}
+.rw-page.disabled { color: #c4c7cc; cursor: default; }
+
+@media (max-width: 480px) {
+    .rw-head, .rw-foot { flex-direction: column; align-items: flex-start; }
+    .rw-btn { width: 100%; }
+}
