@@ -8,7 +8,7 @@
     Stan
 </a>
 
-<a href="{{ route('status-pesanan.index') }}"
-   class="m-nav-link {{ request()->routeIs('status-pesanan.*') ? 'active' : '' }}">
+<a href="{{ route('pembeli.riwayat') }}"
+   class="m-nav-link {{ request()->routeIs('pembeli.riwayat') ? 'active' : '' }}">
     Riwayat Pembelian
 </a>

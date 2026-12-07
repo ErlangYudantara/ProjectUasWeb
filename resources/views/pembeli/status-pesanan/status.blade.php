@@ -8,11 +8,6 @@
 
 {{-- NAVIGASI HEADER --}}
 @section('topnav')
-    <a href="{{ route('landing') }}" class="m-nav-link">Beranda</a>
-
-    <a href="{{ route('stan.index') }}" class="m-nav-link">Menu &amp; Pesanan</a>
-
-    <a href="{{ route('status-pesanan.show', $order->id) }}" class="m-nav-link active">Status Pesanan</a>
 @endsection
 
 @section('content')
