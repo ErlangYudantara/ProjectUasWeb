@@ -6,16 +6,6 @@
 
 <div class="register-page">
 
-    <!-- Header Universitas -->
-    <div class="register-university">
-        <div class="university-logo">UPN</div>
-
-        <div class="university-text">
-            <strong>GREEN CAMPUS KANTIN</strong>
-            <span>Universitas Pembangunan Nasional Veteran Jakarta</span>
-        </div>
-    </div>
-
     <!-- Register Card -->
     <div class="register-card">
 
@@ -28,18 +18,13 @@
                 <path d="M4 3v4a3 3 0 0 0 6 0V3"/>
                 <path d="M7 10v11"/>
                 <path d="M17 3v18"/>
-                <path d="M17 3c3 3 3 7 0 9"/>
+                <path d="M17 3c-3 3-3 7-3 10h3"/>
             </svg>
         </div>
 
         <!-- Title -->
         <div class="register-heading">
             <h1>Daftar Akun Baru</h1>
-            <p>
-                Buat akun untuk memesan makanan di Kantin
-                <br>
-                UPNVJ tanpa antre
-            </p>
         </div>
 
         <!-- Register Form -->
@@ -60,15 +45,8 @@
                         </svg>
                     </span>
 
-                    <input
-                        type="text"
-                        id="nama"
-                        name="nama"
-                        placeholder="Nama Lengkap Anda"
-                        value="{{ old('nama') }}"
-                        required
-                        autocomplete="name"
-                    >
+                    <input type="text" id="nama" name="nama" placeholder="Nama Lengkap Anda"
+                        value="{{ old('nama') }}" required autocomplete="name">
                 </div>
 
                 @error('nama')
@@ -83,15 +61,8 @@
                 <div class="register-input">
                     <span class="register-input-icon email-icon">@</span>
 
-                    <input
-                        type="email"
-                        id="register-email"
-                        name="email"
-                        placeholder="nama@upnvj.ac.id"
-                        value="{{ old('email') }}"
-                        required
-                        autocomplete="email"
-                    >
+                    <input type="email" id="register-email" name="email" placeholder="nama@upnvj.ac.id"
+                        value="{{ old('email') }}" required autocomplete="email">
                 </div>
 
                 @error('email')
@@ -114,21 +85,11 @@
                         </svg>
                     </span>
 
-                    <input
-                        type="password"
-                        id="register-password"
-                        name="password"
-                        placeholder="Minimal 8 karakter"
-                        required
-                        autocomplete="new-password"
-                    >
+                    <input type="password" id="register-password" name="password"
+                        placeholder="Minimal 8 karakter" required autocomplete="new-password">
 
-                    <button
-                        type="button"
-                        class="toggle-password"
-                        data-target="register-password"
-                        aria-label="Tampilkan kata sandi"
-                    >
+                    <button type="button" class="toggle-password" data-target="register-password"
+                        aria-label="Tampilkan kata sandi">
                         <svg viewBox="0 0 24 24" fill="none"
                             stroke="currentColor" stroke-width="2"
                             stroke-linecap="round" stroke-linejoin="round">
@@ -145,9 +106,7 @@
 
             <!-- Konfirmasi Password -->
             <div class="register-field">
-                <label for="password-confirmation">
-                    Konfirmasi Kata Sandi
-                </label>
+                <label for="password-confirmation">Konfirmasi Kata Sandi</label>
 
                 <div class="register-input">
                     <span class="register-input-icon">
@@ -156,25 +115,16 @@
                             stroke-linecap="round" stroke-linejoin="round">
                             <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
                             <path d="M3 3v5h5"/>
-                            <path d="M12 7v5l3 2"/>
+                            <rect x="9" y="11" width="6" height="5" rx="1"/>
+                            <path d="M10 11V9.5a2 2 0 0 1 4 0V11"/>
                         </svg>
                     </span>
 
-                    <input
-                        type="password"
-                        id="password-confirmation"
-                        name="password_confirmation"
-                        placeholder="Ulangi kata sandi"
-                        required
-                        autocomplete="new-password"
-                    >
+                    <input type="password" id="password-confirmation" name="password_confirmation"
+                        placeholder="Ulangi kata sandi" required autocomplete="new-password">
 
-                    <button
-                        type="button"
-                        class="toggle-password"
-                        data-target="password-confirmation"
-                        aria-label="Tampilkan konfirmasi kata sandi"
-                    >
+                    <button type="button" class="toggle-password" data-target="password-confirmation"
+                        aria-label="Tampilkan konfirmasi kata sandi">
                         <svg viewBox="0 0 24 24" fill="none"
                             stroke="currentColor" stroke-width="2"
                             stroke-linecap="round" stroke-linejoin="round">
@@ -187,13 +137,7 @@
 
             <!-- Ketentuan Layanan -->
             <div class="register-terms">
-                <input
-                    type="checkbox"
-                    id="terms"
-                    name="terms"
-                    value="1"
-                    required
-                >
+                <input type="checkbox" id="terms" name="terms" value="1" required {{ old('terms') ? 'checked' : '' }}>
 
                 <label for="terms">
                     Saya menyetujui
@@ -208,7 +152,6 @@
                 <small class="auth-error">{{ $message }}</small>
             @enderror
 
-            <!-- Register Button -->
             <button type="submit" class="register-submit">
                 Daftar Sekarang
                 <span>→</span>
@@ -216,19 +159,15 @@
 
         </form>
 
-        <!-- Divider -->
         <div class="register-divider">
             <span></span>
             <p>ATAU</p>
             <span></span>
         </div>
 
-        <!-- Login Link -->
         <div class="register-login">
             <p>Sudah punya akun Kantin?</p>
-            <a href="{{ route('login') }}">
-                Masuk Sekarang <span>⇥</span>
-            </a>
+            <a href="{{ route('login') }}">Masuk Sekarang <span>⇥</span></a>
         </div>
 
     </div>
@@ -246,7 +185,7 @@
 
     <!-- Copyright -->
     <div class="register-copyright">
-        © 2025 UPN Veteran Jakarta. Sistem Pemesanan Kantin Terpadu.
+        © {{ date('Y') }} UPN Veteran Jakarta. Sistem Pemesanan Kantin Terpadu.
         <span>•</span>
         Pusat Bantuan Kampus
     </div>

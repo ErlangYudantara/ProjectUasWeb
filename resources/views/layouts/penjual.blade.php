@@ -79,5 +79,18 @@
 @include('layouts._popup')
 @include('layouts._penjual-bell')
 @stack('scripts')
+
+<script>
+    // Buka pilihan jam saat kolom waktu diklik
+    document.addEventListener('click', function (e) {
+        if (e.target.matches('input[type="time"]')) {
+            try {
+                e.target.showPicker();
+            } catch (err) {
+                // browser lama: jam tetap bisa diketik manual
+            }
+        }
+    }, true);
+</script>
 </body>
 </html>

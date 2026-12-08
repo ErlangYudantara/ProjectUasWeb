@@ -8,18 +8,16 @@
 
 @section('content')
 @php
-    $user = auth()->user();
-
     $subtotal = (float) $order->details->sum('subtotal');
     $total = (float) $order->total_harga;
     $diskon = max($subtotal - $total, 0);
-    $biayaLayanan = 0;
 
     $nomorPesanan = $order->nomor_pesanan ?? ('UPN-' . str_pad($order->id, 4, '0', STR_PAD_LEFT));
     $referensi = 'UPN-QRIS-' . $order->id;
     $isBungkus = ($order->opsi_penyajian ?? 'makan') === 'bungkus';
 
     $sudahBayar = optional($order->payment)->status_pembayaran === 'berhasil';
+    $gambarQris = asset('images/qris/qris-erlang.jpeg');
 @endphp
 
 <div class="qp-page">
@@ -54,77 +52,31 @@
                     </svg>
                     Selesaikan transaksi sebelum waktu habis:
                 </span>
-                <strong id="qp-countdown">14:57</strong>
+                <strong id="qp-countdown">04:57</strong>
             </div>
 
             <div class="qp-merchant">
-                <small>MERCHANT PENERIMA RESMI</small>
-                <strong>UPNVJ GREEN CANTEEN</strong>
-                <span>NMID: ID10240982314 • Kampus Pondok Labu</span>
+                <small>MERCHANT PENERIMA</small>
+                <strong>ERLANG YUDANTARA</strong>
+                <span>NMID: ID1026658071620</span>
             </div>
 
-            {{-- QR CODE DEMO --}}
-            <div class="qp-qr-wrap">
-                <div class="qp-qr-frame">
-                    <span class="corner tl"></span>
-                    <span class="corner tr"></span>
-                    <span class="corner bl"></span>
-                    <span class="corner br"></span>
+            {{-- QRIS GOPAY MERCHANT --}}
+            <div class="qp-qr-wrap" style="flex-direction:column;align-items:center;text-align:center">
+                <img src="{{ $gambarQris }}" alt="QRIS Erlang Yudantara"
+                     style="display:block;width:100%;max-width:360px;height:auto;margin:0 auto;border-radius:12px">
 
-                    <div class="qp-qr" id="qp-qr">
-                        <svg viewBox="0 0 29 29" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
-                            <rect width="29" height="29" fill="#fff"/>
-                            <g fill="#102333">
-                                <path d="M1 1h9v9H1z M2 2v7h7V2z" fill-rule="evenodd"/>
-                                <rect x="3.5" y="3.5" width="4" height="4"/>
-                                <path d="M19 1h9v9h-9z M20 2v7h7V2z" fill-rule="evenodd"/>
-                                <rect x="21.5" y="3.5" width="4" height="4"/>
-                                <path d="M1 19h9v9H1z M2 20v7h7v-7z" fill-rule="evenodd"/>
-                                <rect x="3.5" y="21.5" width="4" height="4"/>
-
-                                <rect x="12" y="1" width="2" height="2"/>
-                                <rect x="15" y="2" width="3" height="1"/>
-                                <rect x="12" y="4" width="2" height="3"/>
-                                <rect x="15" y="5" width="3" height="2"/>
-                                <rect x="11" y="9" width="2" height="2"/>
-                                <rect x="15" y="9" width="2" height="2"/>
-                                <rect x="18" y="11" width="3" height="2"/>
-                                <rect x="23" y="12" width="3" height="3"/>
-                                <rect x="1" y="12" width="3" height="2"/>
-                                <rect x="5" y="12" width="2" height="2"/>
-                                <rect x="9" y="12" width="2" height="2"/>
-                                <rect x="13" y="13" width="3" height="2"/>
-                                <rect x="2" y="15" width="3" height="3"/>
-                                <rect x="7" y="16" width="2" height="2"/>
-                                <rect x="12" y="17" width="2" height="2"/>
-                                <rect x="16" y="16" width="3" height="2"/>
-                                <rect x="21" y="16" width="3" height="2"/>
-                                <rect x="26" y="17" width="2" height="2"/>
-                                <rect x="12" y="21" width="2" height="2"/>
-                                <rect x="15" y="21" width="3" height="2"/>
-                                <rect x="20" y="20" width="3" height="3"/>
-                                <rect x="25" y="21" width="3" height="2"/>
-                                <rect x="12" y="24" width="3" height="2"/>
-                                <rect x="17" y="25" width="2" height="3"/>
-                                <rect x="21" y="25" width="4" height="2"/>
-                                <rect x="26" y="25" width="2" height="2"/>
-                            </g>
-                        </svg>
-
-                        <div class="qp-logo-center">UPN</div>
-                    </div>
-
-                    <small>Kode Ref: <b>{{ $referensi }}</b></small>
-                </div>
+                <p>Scan, lalu masukkan nominal <b>Rp {{ number_format($total, 0, ',', '.') }}</b> dengan tepat.</p>
+                <small>Kode Ref: <b>{{ $referensi }}</b></small>
             </div>
 
             <div class="qp-actions">
-                <button type="button" class="qp-btn soft" id="qp-download">
+                <a href="{{ $gambarQris }}" download="qris-kantin.jpg" class="qp-btn soft" style="text-decoration:none">
                     <span>↓</span> Unduh QR Code
-                </button>
+                </a>
 
                 <button type="button" class="qp-btn soft" id="qp-check">
-                    <span>↻</span> Cek Status Otomatis
+                    <span>↻</span> Cek Status
                 </button>
             </div>
 
@@ -135,11 +87,6 @@
                     <span>{{ $wallet }}</span>
                 @endforeach
             </div>
-
-            <p class="qp-demo-note">
-                Kode QR pada halaman ini merupakan simulasi untuk keperluan tugas.
-                Tidak menerima pembayaran sungguhan.
-            </p>
         </section>
 
         {{-- PANEL KANAN: RINGKASAN TAGIHAN --}}
@@ -159,7 +106,7 @@
             <div class="qp-total-box">
                 <span>Total yang Harus Dibayar:</span>
                 <strong>Rp {{ number_format($total, 0, ',', '.') }}</strong>
-                <small>♙ Terverifikasi aman & tanpa biaya admin tambahan</small>
+                <small>Tanpa biaya admin tambahan</small>
             </div>
 
             <div class="qp-detail">
@@ -199,10 +146,11 @@
                     Lihat Status <span>→</span>
                 </a>
             @else
+                {{-- SEMENTARA masih simulasi, nanti diganti konfirmasi penjual --}}
                 <form method="POST" action="{{ route('pembayaran.simulasi', $order->id) }}" id="qp-pay-form">
                     @csrf
                     <button type="submit" class="qp-status-btn" id="qp-pay-btn">
-                        Lihat Status <span>→</span>
+                        Bayar Sekarang <span>→</span>
                     </button>
                 </form>
             @endif
@@ -214,7 +162,6 @@
 <script>
 (function () {
     const countdown = document.getElementById('qp-countdown');
-    const downloadButton = document.getElementById('qp-download');
     const checkButton = document.getElementById('qp-check');
     const form = document.getElementById('qp-pay-form');
     const payButton = document.getElementById('qp-pay-btn');
@@ -247,23 +194,6 @@
 
         updateCountdown();
     }, 1000);
-
-    // Unduh gambar QR demo dalam format SVG.
-    downloadButton.addEventListener('click', function () {
-        const svg = document.querySelector('#qp-qr svg').cloneNode(true);
-        svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
-
-        const content = new XMLSerializer().serializeToString(svg);
-        const blob = new Blob([content], { type: 'image/svg+xml;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = 'QRIS-' + @json($nomorPesanan) + '.svg';
-        link.click();
-
-        URL.revokeObjectURL(url);
-    });
 
     // Muat ulang halaman untuk mengambil status terbaru dari database.
     checkButton.addEventListener('click', function () {

@@ -20,19 +20,13 @@
 
                 <div>
                     <h2>Kantin UPNVJ</h2>
-                    <span>LAYANAN TERPADU KAMPUS</span>
                 </div>
-            </div>
-
-            <div class="sso-badge">
-                <span>🛡</span> SSO 256-bit
             </div>
         </div>
 
         <!-- Title -->
         <div class="login-title">
             <h1>Masuk ke Akun</h1>
-            <p>Pesan kuliner favorit tanpa antre atau kelola kedai kantin Anda.</p>
         </div>
 
         <!-- Form -->
@@ -72,7 +66,13 @@
                 </div>
 
                 <div class="input-wrapper">
-                    <span class="input-icon">♙</span>
+                    <span class="input-icon">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none"
+                            stroke="currentColor" stroke-width="1.8">
+                            <rect x="5" y="10" width="14" height="11" rx="2"/>
+                            <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14.5v2"/>
+                        </svg>
+                    </span>
 
                     <input
                         type="password"
@@ -109,8 +109,6 @@
                     <input type="checkbox" name="remember" value="1">
                     <span>Ingat saya di perangkat ini</span>
                 </label>
-
-                <span class="secure-badge">Aman &amp; Terenkripsi</span>
             </div>
 
             <!-- Button -->
@@ -130,12 +128,7 @@
         <!-- Register Link -->
         <div class="login-register">
             <p>Belum punya akun Kantin? <a href="{{ route('register') }}">Daftar di sini</a></p>
-            <p style="margin-top:6px">Punya stan di kantin? <a href="{{ route('register.penjual') }}">Daftar akun tenant</a></p>
-        </div>
-
-        <!-- Footer -->
-        <div class="login-footer">
-            Universitas Pembangunan Nasional Veteran Jakarta • Kampus Bela Negara
+            <p style="margin-top:6px">Punya stan di Kantin? <a href="{{ route('register.penjual') }}">Daftar di sini</a></p>
         </div>
 
     </div>
