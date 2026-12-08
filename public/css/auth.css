@@ -764,3 +764,34 @@
 @keyframes auth-spin {
     to { transform: rotate(360deg); }
 }
+
+.register-page .register-heading {
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 0 24px !important;
+    padding: 0 !important;
+}
+
+.register-page .register-heading h1 {
+    margin: 0 !important;
+}
+
+.register-page .register-card form {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+/* Judul bagian: Data Pemilik & Data Stan */
+.register-page .pr-sec {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 24px 0 14px;
+    color: #142238;
+    line-height: 1.2;
+}
+
+.register-page .pr-sec svg {
+    width: 1em;
+    height: 1em;
+    flex-shrink: 0;
+}
