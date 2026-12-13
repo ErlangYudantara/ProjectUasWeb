@@ -26,6 +26,11 @@ class StanController extends Controller
             ->orderBy('id')
             ->get();
 
+        // Permintaan AJAX hanya butuh potongan hasil, bukan seluruh halaman
+        if ($request->ajax()) {
+            return view('pembeli.stan._hasil', compact('tenants', 'q'));
+        }
+
         return view('pembeli.stan.index', compact('tenants', 'q'));
     }
 }
