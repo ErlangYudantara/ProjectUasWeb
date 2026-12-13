@@ -68,11 +68,18 @@ Project UAS Pemrograman Web: aplikasi pemesanan makanan dan minuman untuk kantin
 ## Progres Sprint
 
 - [x] **Sprint 1 (Minggu 1)**: PM menyelesaikan desain penuh. Developer mengerjakan landing, autentikasi, dan otorisasi.
+ HEAD
 - [x] **Sprint 2 (Minggu 2, Pengguna)**: Menu makanan, keranjang pesanan, pembayaran, status pesanan, profil pengguna (ganti kata sandi).
 - [x] **Sprint 3 (Minggu 3, Dashboard Penjual)**: Antrean pesanan, laporan penjualan, kelola menu, profil toko.
 - [x] **Sprint 4 (Minggu 4, Super Admin)**: Dashboard admin, validasi akun mitra, status stan, dan profil super admin.
 
 Catatan: Akun toko tidak lagi dibuat oleh admin. Penjual mendaftar sendiri, kemudian akun divalidasi oleh Super Admin.
+
+- [x] **Sprint 2 (Minggu 2, Pengguna)**: menu makanan, keranjang pesanan, pembayaran, status pesanan, profil pengguna (ganti kata sandi).
+- [x] **Sprint 3 (Minggu 3, Dashboard Penjual)**: antrean pesanan, laporan penjualan, kelola menu, profil toko.
+- [x] **Sprint 4 (Minggu 4, Super Admin)**: dashboard admin, validasi akun mitra, profil super admin.
+  - Akun toko tidak lagi dibuat admin. Penjual mendaftar sendiri, lalu admin memvalidasi.
+ a70000c (nyelesain readme)
 
 ## Struktur Folder Utama
 
@@ -133,6 +140,7 @@ Buka `http://127.0.0.1:8000`.
 
 ## Akun Uji (hanya untuk pengembangan)
 
+<<<<<<< HEAD
 | Peran       | Email                                          | Kata sandi |
 | ----------- | ---------------------------------------------- | ---------- |
 | Super Admin | [admin@kantin.test](mailto\:admin@kantin.test) | admin12345 |
@@ -141,6 +149,15 @@ Buka `http://127.0.0.1:8000`.
 | Penjual     | [andika@gmail.com](mailto\:andika@gmail.com)   | andika123  |
 | Pembeli     | [candra@gmail.com](mailto\:candra@gmail.com)   | candra123  |
 
+=======
+| Peran | Email | Kata sandi |
+|---|---|---|
+| Super Admin | admin@kantin.test | admin12345 |
+| Penjual | erlang@gmail.com | erlang123 |
+| Penjual | arvin@gmail.com | arvin123 |
+| Penjual | andika@gmail.com | andika123 |
+| Pembeli | candra@gmail.com | andika123 |
+>>>>>>> a70000c (nyelesain readme)
 ## Deploy
 
 Setiap push ke branch `main` menjalankan GitHub Actions yang mengunggah kode lewat FTP ke InfinityFree.
