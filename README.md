@@ -1,19 +1,142 @@
-# ProjectUasWeb
+# Kantin Digital UPN Veteran Jakarta
 
-## Kantin Digital UPN Veteran Jakarta
+Project UAS Pemrograman Web: aplikasi pemesanan makanan dan minuman untuk kantin **UPN Veteran Jakarta**. Pembeli (mahasiswa dan dosen) dapat memesan dari berbagai stan, penjual mengelola antrean pesanan dan menu, dan Super Admin memvalidasi akun mitra.
 
-Project UAS Pemrograman Web Kantin Digital UPN Veteran Jakarta.
+## Tim
 
-### Team
+| Peran | Nama |
+|---|---|
+| Product Manager | Arvin Maulana |
+| Front-end & Back-end | Erlang Yudantara |
+| Front-end & Back-end | Muhammad Andika Rasyid Danendra |
 
-- Product Manager: Arvin Maulana
-- Front-end & Back-end: Erlang Yudantara
-- Front-end & Back-end: Muhammad Andika Rasyid Danendra
+## Tech Stack
 
-### Technology
+| Bagian | Teknologi |
+|---|---|
+| Framework | Laravel 12 (PHP 8.2) |
+| Database | MySQL |
+| Front-end | Blade, CSS, JavaScript (tanpa framework tambahan) |
+| Deploy | GitHub Actions, FTP ke InfinityFree |
 
-- Laravel
-- PHP
-- MySQL
-- JavaScript
-- CSS
+## Peran Pengguna
+
+| Peran | Akses |
+|---|---|
+| Pembeli | Melihat stan dan menu, keranjang, pembayaran, status pesanan, riwayat, profil |
+| Penjual (tenant) | Daftar akun sendiri, menunggu validasi admin, lalu mengelola antrean pesanan, menu, laporan, dan profil toko |
+| Super Admin | Dashboard, validasi akun mitra, status stan, profil super admin |
+
+## Fitur
+
+### Umum
+- Landing page
+- Login, register pembeli, dan pendaftaran akun tenant
+- Pengalihan halaman berdasarkan peran dan status verifikasi
+
+### Pembeli
+- Daftar stan dengan pencarian tanpa refresh (AJAX)
+- Daftar menu per stan dengan filter kategori
+- Keranjang pesanan
+- Pembayaran dan status pesanan
+- Profil pengguna (ganti kata sandi dan foto)
+
+### Penjual
+- Halaman "Menunggu Validasi" dengan pengecekan status otomatis
+- Antrean pesanan (diperbarui otomatis)
+- Kelola menu, laporan penjualan, profil toko
+
+### Super Admin
+- Dashboard penjualan per stan (mingguan atau bulanan, tooltip, unduh CSV)
+- Validasi akun mitra (setujui atau tolak dengan alasan)
+- Notifikasi pendaftaran mitra baru di ikon lonceng
+- Status stan (aktifkan atau nonaktifkan) dan profil super admin
+
+## Progres Sprint
+
+- [x] **Sprint 1 (Minggu 1)**: PM menyelesaikan desain penuh. Developer mengerjakan landing, autentikasi, dan otorisasi.
+- [x] **Sprint 2 (Minggu 2, Pengguna)**: menu makanan, keranjang pesanan, pembayaran, status pesanan, profil pengguna (ganti kata sandi).
+- [x] **Sprint 3 (Minggu 3, Dashboard Penjual)**: antrean pesanan, laporan penjualan, kelola menu, profil toko.
+- [ ] **Sprint 4 (Minggu 4, Super Admin)**: dashboard admin, validasi akun mitra, profil super admin.
+  - Akun toko tidak lagi dibuat admin. Penjual mendaftar sendiri, lalu admin memvalidasi.
+
+## Struktur Folder Utama
+
+```
+app/Http/Controllers/
+├── Auth/        # login, register pembeli, register penjual
+├── Pembeli/     # stan, menu, keranjang, pesanan
+├── Penjual/     # antrean, menu, laporan, profil toko
+└── Admin/       # dashboard, validasi, status stan
+app/Http/Middleware/   # HanyaAdmin, HanyaPenjual, PenjualDisetujui
+resources/views/       # Blade per area (layouts, pembeli, penjual, admin, auth)
+public/css, public/js  # CSS dan JavaScript tiap halaman
+database/seeders/      # data awal (admin, kategori, stan, menu)
+```
+
+## Menjalankan di Lokal
+
+Prasyarat: PHP 8.2, Composer, MySQL (misalnya XAMPP).
+
+```bash
+git clone https://github.com/ErlangYudantara/ProjectUasWeb.git
+cd ProjectUasWeb
+
+composer install
+cp .env.example .env
+php artisan key:generate
+```
+
+Atur database di `.env`:
+
+```
+APP_ENV=local
+APP_DEBUG=true
+APP_URL=http://127.0.0.1:8000
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=kantin_upnvj2
+DB_USERNAME=root
+DB_PASSWORD=
+
+SESSION_DRIVER=file
+CACHE_STORE=file
+```
+
+Buat database kosong, impor skema tabel, lalu isi data awal dan jalankan server:
+
+```bash
+php artisan db:seed
+php artisan storage:link
+php artisan serve
+```
+
+Buka `http://127.0.0.1:8000`.
+
+> Foto menu dan stan yang diunggah tersimpan di `storage/app/public` dan tidak ikut Git. Minta salinannya dari anggota tim bila foto tidak tampil.
+
+## Akun Uji (hanya untuk pengembangan)
+
+| Peran | Email | Kata sandi |
+|---|---|---|
+| Super Admin | admin@kantin.test | admin12345 |
+| Penjual | erlang@gmail.com | erlang123 |
+| Penjual | arvin@gmail.com | arvin123 |
+| Penjual | andika@gmail.com | andika123 |
+| Pembeli | candra@gmail.com | andika123 |
+
+## Deploy
+
+Setiap push ke branch `main` menjalankan GitHub Actions yang mengunggah kode lewat FTP ke InfinityFree.
+
+- Tidak ikut diunggah: `.env`, `vendor`, `storage`, dan `bootstrap/cache`.
+- Perubahan struktur database dijalankan manual lewat phpMyAdmin server.
+- `.env` server dibuat langsung di server dan berbeda dari `.env` lokal.
+
+## Alur Kerja Git
+
+1. Buat branch dari `main` untuk tiap fitur.
+2. Commit dan push, lalu buat Pull Request ke `main`.
+3. Setelah di-merge, website otomatis diperbarui.
