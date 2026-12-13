@@ -13,12 +13,13 @@
 @section('content')
 
 <section class="s-search">
-    <form method="GET" action="{{ route('stan.index') }}" role="search">
+    <form method="GET" action="{{ route('stan.index') }}" role="search" id="stan-search-form">
         <label class="s-input">
             <x-icon name="search" :size="20" />
             <input
                 type="text"
                 name="q"
+                id="stan-search-input"
                 value="{{ $q }}"
                 placeholder="Cari nama stan..."
                 autocomplete="off"
@@ -33,68 +34,70 @@
     </form>
 </section>
 
-@if ($tenants->count())
-    <section class="s-panel">
-        <div class="s-grid">
-            @foreach ($tenants as $t)
-                <article class="s-card">
-
-                    <div class="s-photo">
-                        <img
-                            src="{{ $t->foto_url }}"
-                            alt="{{ $t->nama_stan }}"
-                            loading="lazy"
-                        >
-
-                        <span class="s-open">
-                            <x-icon name="timer" :size="12" />
-                            BUKA
-                        </span>
-                    </div>
-
-                    <div class="s-body">
-
-                        <div class="s-title">
-                            <h3>{{ $t->nama_stan }}</h3>
-                            <small>{{ $t->menus_count }} Menu</small>
-                        </div>
-
-                        @if ($t->deskripsi)
-                            <p>{{ $t->deskripsi }}</p>
-                        @endif
-
-                        @if ($t->jam_buka && $t->jam_tutup)
-                            <div class="s-jam">
-                                <x-icon name="timer" :size="14" />
-                                {{ str_replace(':', '.', substr($t->jam_buka, 0, 5)) }}
-                                -
-                                {{ str_replace(':', '.', substr($t->jam_tutup, 0, 5)) }}
-                                WIB
-                            </div>
-                        @endif
-
-                        <a
-                            href="{{ route('menu.index', ['stan' => $t->id]) }}"
-                            class="s-go"
-                        >
-                            <x-icon name="utensils" :size="16" />
-                            Lihat Menu
-                        </a>
-
-                    </div>
-                </article>
-            @endforeach
-        </div>
-    </section>
-@else
-    <div class="s-empty">
-        <h3>Stan tidak ditemukan</h3>
-        <p>Coba kata kunci lain.</p>
-
-        <a href="{{ route('stan.index') }}" class="btn btn-primary btn-sm">
-            Lihat Semua Stan
-        </a>
-    </div>
-@endif
+<div id="stan-results" aria-live="polite">
+    @include('pembeli.stan._hasil')
+</div>
 
 @endsection
+
+@push('scripts')
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    var form    = document.getElementById('stan-search-form');
+    var input   = document.getElementById('stan-search-input');
+    var results = document.getElementById('stan-results');
+    if (!form || !input || !results) return;
+
+    var timer = null;
+    var controller = null;
+    var terakhir = form.action + (input.value.trim() ? '?q=' + encodeURIComponent(input.value.trim()) : '');
+
+    function cari() {
+        var q = input.value.trim();
+        var url = form.action + (q ? '?q=' + encodeURIComponent(q) : '');
+
+        if (url === terakhir) return;
+        terakhir = url;
+
+        if (controller) controller.abort();
+        controller = new AbortController();
+
+        fetch(url, {
+            headers: { 'X-Requested-With': 'XMLHttpRequest' },
+            signal: controller.signal
+        })
+        .then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.text();
+        })
+        .then(function (html) {
+            results.innerHTML = html;
+            history.replaceState(null, '', url);
+        })
+        .catch(function (err) {
+            if (err.name === 'AbortError') return;
+            form.submit();
+        });
+    }
+
+    input.addEventListener('input', function () {
+        clearTimeout(timer);
+        timer = setTimeout(cari, 120);
+    });
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        clearTimeout(timer);
+        cari();
+    });
+
+    results.addEventListener('click', function (e) {
+        var reset = e.target.closest('#stan-reset');
+        if (!reset) return;
+        e.preventDefault();
+        input.value = '';
+        cari();
+    });
+});
+</script>
+@endpush
