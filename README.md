@@ -139,7 +139,7 @@ Buka `http://127.0.0.1:8000`.
 | Penjual     | [erlang@gmail.com](mailto\:erlang@gmail.com)   | erlang123  |
 | Penjual     | [arvin@gmail.com](mailto\:arvin@gmail.com)     | arvin123   |
 | Penjual     | [andika@gmail.com](mailto\:andika@gmail.com)   | andika123  |
-| Pembeli     | [candra@gmail.com](mailto\:candra@gmail.com)   | andika123  |
+| Pembeli     | [candra@gmail.com](mailto\:candra@gmail.com)   | candra123  |
 
 ## Deploy
 
